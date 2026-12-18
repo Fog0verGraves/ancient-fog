@@ -31,6 +31,7 @@ const baseState: AppState = {
   activeSiteId: "01-jaisalmer-thaiat",
   siteFilter: "all",
   showSitesOnMap: true,
+  clusterPins: true,
   openModalId: null,
   compareIds: [],
   examinedIds: [],

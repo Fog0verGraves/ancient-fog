@@ -28,6 +28,11 @@ for (const vp of VIEWPORTS) {
       await expect(page.locator(".map-site-pin.is-active")).toHaveCount(5);
       await expect(page.locator(".map-site-pin.is-historic")).toHaveCount(6);
 
+      // Verify toggling "Show All 30 Pins" shows all 30 individual numbered points
+      await page.click("#toggleClustersMapBtn");
+      await expect(page.locator("#mapPinsLayer .map-pin:not(.map-cluster)")).toHaveCount(30);
+      await page.click("#toggleClustersMapBtn");
+
       // Verify zero horizontal overflow
       const overflow = await page.evaluate(
         () => document.documentElement.scrollWidth > window.innerWidth

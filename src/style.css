@@ -791,7 +791,7 @@ main.is-loading {
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  z-index: 6;
+  z-index: 14;
   transition:
     transform 0.2s ease,
     box-shadow 0.2s ease;
@@ -801,6 +801,7 @@ main.is-loading {
   width: 14px;
   height: 14px;
   display: block;
+  pointer-events: none;
 }
 
 .map-site-pin.is-active {
@@ -838,7 +839,7 @@ main.is-loading {
 .map-site-pin:hover,
 .map-site-pin.is-selected {
   transform: translate(-50%, -50%) scale(1.2);
-  z-index: 15;
+  z-index: 18;
 }
 
 .map-site-pin.is-selected {

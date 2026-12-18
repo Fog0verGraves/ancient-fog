@@ -17,9 +17,11 @@
       mapPos: { x: 24.5, y: 49.5 },
       image: "assets/dinosaurs/01-rajasaurus-narmadensis.jpg",
       story:
-        "Meaning 'king lizard of the Narmada', Rajasaurus was a stocky, muscular apex predator crowned by a single low horn on its forehead. Its short deep jaws and thick neck were adapted to ambush large sauropods.",
+        "Meaning 'king lizard of the Narmada', Rajasaurus was a stocky apex abelisaurid predator crowned by a single low horn on its nasal-frontal crest. Unearthed between 1982 and 1984 in Rahioli, its short deep jaws, thick neck, and heavily muscled hind limbs were built to ambush large titanosaurs.",
       habitat:
-        "Prolific nesting grounds along the Narmada river floodplains, framed by volcanic Deccan flows and semi-arid riverbanks.",
+        "Semi-arid river floodplains and chalky nesting terraces along the ancient Narmada drainage, bordered by early Deccan volcanic lava flows, ferns, and palms alongside Jainosaurus, Isisaurus, and Rahiolisaurus.",
+      discovery:
+        "Excavated in 1982–1984 by Suresh Srivastava (GSI) at Rahioli, Gujarat; formally named in 2003 by Jeffrey Wilson, Paul Sereno, and colleagues. Status: Valid genus.",
     },
     {
       id: "02",
@@ -38,9 +40,11 @@
       mapPos: { x: 43.2, y: 61.5 },
       image: "assets/dinosaurs/02-barapasaurus-tagorei.jpg",
       story:
-        "One of the earliest well-known giant sauropods anywhere in the world, named 'big-legged lizard' and dedicated to poet Rabindranath Tagore. Its hollowed vertebrae foreshadowed later colossal sauropods.",
+        "Meaning 'big-legged lizard' and honoring Nobel laureate Rabindranath Tagore, Barapasaurus is one of the earliest well-preserved true sauropods on Earth. Its pillar-like limbs and hollowed dorsal vertebrae show how giant sauropods reduced weight long before the Late Jurassic.",
       habitat:
-        "Lush Early Jurassic freshwater river basins surrounded by fossilized conifers, cycads, and tree ferns.",
+        "Lush Early Jurassic freshwater river basins and limestone-rich lakebeds surrounded by fossilized tree trunks, cycads, conifers, and ferns, shared with Kotasaurus and Dandakosaurus.",
+      discovery:
+        "First excavated in 1961 near Pochampalli by the Indian Statistical Institute; formally described in 1975 by Sohan Lal Jain, T.S. Kutty, Tapan Roy-Chowdhury, and Sankar Chatterjee. Status: Valid genus.",
     },
     {
       id: "03",
@@ -59,9 +63,11 @@
       mapPos: { x: 40.2, y: 57.2 },
       image: "assets/dinosaurs/03-isisaurus-colberti.jpg",
       story:
-        "Named after the Indian Statistical Institute (ISI), Isisaurus had high muscular shoulders, long forelimbs, and a shorter, steeply angled neck than most sauropods. Fossilized coprolites reveal it fed on leaves and fungi.",
+        "Named after the Indian Statistical Institute (ISI) and paleontologist Edwin Colbert, Isisaurus stood out for its tall muscular shoulders, unusually long forelimbs, and shorter, steeply angled neck. Fossilized dung (coprolites) found nearby preserves leaf fragments and ancient fungi.",
       habitat:
-        "Warm seasonal lakes and alluvial plains across central-western India near the close of the Cretaceous.",
+        "Warm seasonal lakes, horsetail marshes, and alluvial floodplains across Maharashtra and central India during the waning days of the Cretaceous, alongside Titanosaurus blanfordi.",
+      discovery:
+        "Recovered from Dongargaon Hill in Chandrapur district, Maharashtra; initially assigned to Titanosaurus in 1997 before receiving its own genus name in 2003. Status: Valid genus.",
     },
     {
       id: "04",
@@ -80,9 +86,11 @@
       mapPos: { x: 46.2, y: 62.8 },
       image: "assets/dinosaurs/04-kotasaurus-yamanpalliensis.jpg",
       story:
-        "A crucial evolutionary bridge between early prosauropods and true giant sauropods, Kotasaurus walked on four pillar-like legs yet retained a relatively lean, flexible torso and spoon-shaped teeth.",
+        "Representing a pivotal evolutionary link between slender prosauropods and towering sauropods, Kotasaurus walked on four sturdy pillar legs while retaining a relatively narrow torso, primitive hip structure, and broad spoon-shaped browsing teeth.",
       habitat:
-        "Braided river floodplains of the Godavari trough shared with early mammals, fishes, and Barapasaurus.",
+        "Braided Early Jurassic river channels and lush tree-fern valleys of the Pranhita-Godavari trough, coexisting with Barapasaurus, early gliding lizards, and archaic mammals.",
+      discovery:
+        "Collected in the late 1970s near Yamanpalli, Telangana by the Geological Survey of India; formally described by P. Yadagiri in 1988 (skeleton mounted at Birla Science Museum, Hyderabad). Status: Valid genus.",
     },
     {
       id: "05",
@@ -101,9 +109,11 @@
       mapPos: { x: 41.5, y: 46.8 },
       image: "assets/dinosaurs/05-indosuchus-raptorius.jpg",
       story:
-        "Meaning 'Indian crocodile', Indosuchus had a flattened skull roof with narrow temporal openings and curved serrated teeth. Originally compared to tyrannosaurs, it is now recognized as a Gondwanan abelisaurid.",
+        "Meaning 'Indian crocodile', Indosuchus featured a flattened skull roof, narrow temporal openings, and curved serrated teeth adapted for tearing flesh. Originally compared to North American tyrannosaurs in 1933, later anatomical studies linked it to Gondwanan abelisaurids.",
       habitat:
-        "Wooded floodplains and nesting hills around ancient Jabalpur beside titanosaur herds.",
+        "Wooded river valleys and titanosaur nesting grounds around ancient Jabalpur, sharing the Late Cretaceous ecosystem with Indosaurus, Laevisuchus, and Jainosaurus.",
+      discovery:
+        "Collected by Charles Alfred Matley between 1917 and 1922 at Bara Simla Hill, Jabalpur; named by Friedrich von Huene and Matley in 1933. Status: Historical genus (under taxonomic review).",
     },
     {
       id: "06",
@@ -122,9 +132,11 @@
       mapPos: { x: 44.5, y: 47.4 },
       image: "assets/dinosaurs/06-indosaurus-matleyi.jpg",
       story:
-        "Distinguished by thickened orbital bones suggesting bony ridges or small horns above its eyes, Indosaurus hunted alongside Indosuchus across central India's Lameta beds.",
+        "Distinguished by thickened orbital bones suggesting paired bony brow ridges or small horns above its eyes, Indosaurus possessed a deep, heavily reinforced braincase—showing close evolutionary ties to South America's Carnotaurus and Madagascar's Majungasaurus.",
       habitat:
-        "Semi-arid river valleys punctuated by seasonal lakes and early Deccan basalt landscapes.",
+        "Semi-arid floodplains and seasonal river basins punctuated by early Deccan volcanic eruptions across central India.",
+      discovery:
+        "Discovered in the Lameta beds of Jabalpur by C.A. Matley in the 1920s and formally described in 1933 by Huene & Matley. Status: Historical abelisaurid genus.",
     },
     {
       id: "07",
@@ -143,9 +155,11 @@
       mapPos: { x: 38.6, y: 48.2 },
       image: "assets/dinosaurs/07-jainosaurus-septentrionalis.jpg",
       story:
-        "Named in honor of pioneering Indian paleontologist Sohan Lal Jain, Jainosaurus was a broad-chested titanosaur whose wide stance and sweeping tail dominated Late Cretaceous central India.",
+        "Named in honor of pioneering Indian paleontologist Sohan Lal Jain, Jainosaurus was a broad-chested titanosaur with massive upper arm bones and a wide-gauge stance. Its remains were originally assigned to South America's Antarctosaurus in 1933 before being recognized as distinctly Indian.",
       habitat:
-        "Open riverside savannas and palm-lined floodplains stretching between Madhya Pradesh and Gujarat.",
+        "Open riverside savannas and palm-lined floodplains stretching from Madhya Pradesh to Gujarat, where titanosaurs laid thousands of spherical Megaloolithus eggs.",
+      discovery:
+        "Collected at Bara Simla Hill in 1917–1920; reclassified as a separate genus by Adrian Hunt and colleagues in 1994 and revised by Wilson et al. in 2009. Status: Valid genus.",
     },
     {
       id: "08",
@@ -164,9 +178,11 @@
       mapPos: { x: 41.2, y: 63.8 },
       image: "assets/dinosaurs/08-alwalkeria-maleriensis.jpg",
       story:
-        "One of the oldest dinosaurs ever discovered in India—a nimble, small-bodied biped whose varied tooth shapes suggest an opportunistic diet of insects, small reptiles, and tender plants.",
+        "One of the oldest dinosaurs ever discovered in India, Alwalkeria was a nimble, lightweight biped whose varied front and back tooth shapes indicate an omnivorous diet of insects, small reptiles, and soft foliage. Originally named Walkeria in 1987, it was renamed to honor British paleontologist Alick Walker.",
       habitat:
-        "Red-bed river floodplains of Late Triassic Gondwana long before flowering plants existed.",
+        "Red-bed river floodplains of Late Triassic Gondwana long before flowering plants existed, shared with early herrerasaurians like Maleriraptor and giant amphibians.",
+      discovery:
+        "Collected in 1974 near Godavari Valley, Telangana by Sankar Chatterjee; named in 1987 and renamed Alwalkeria in 1994. Status: Valid (though sometimes debated as composite).",
     },
     {
       id: "09",
@@ -185,9 +201,11 @@
       mapPos: { x: 43.2, y: 50.4 },
       image: "assets/dinosaurs/09-laevisuchus-indicus.jpg",
       story:
-        "Meaning 'light crocodile', Laevisuchus was a swift, slender predator related to Madagascar's Masiakasaurus—darting after small prey in the shadow of towering titanosaurs.",
+        "Meaning 'light crocodile', Laevisuchus was a swift, long-necked small predator closely allied to Madagascar's Masiakasaurus. Long thought to be a coelurid, modern comparisons of its elongated neck vertebrae revealed its true identity as a Gondwanan noasaurid.",
       habitat:
-        "Dry shrubland edges and sandy river terraces around central India's Lameta basins.",
+        "Dry shrubland edges, sandy river terraces, and open woodland around central India's Lameta basins beneath towering sauropods.",
+      discovery:
+        "Recovered from Bara Simla Hill, Jabalpur in the 1920s; named by Huene & Matley in 1933 and reidentified as a noasaurid in 2004. Status: Historically named (fragmentary).",
     },
     {
       id: "10",
@@ -206,9 +224,11 @@
       mapPos: { x: 44.8, y: 65.4 },
       image: "assets/dinosaurs/10-jaklapallisaurus-asymmetrica.jpg",
       story:
-        "Named after Jaklapalli village in Telangana, this early plant-eater could rear onto two legs to browse high conifers while moving comfortably on four when grazing.",
+        "Named after Jaklapalli village in Telangana and its asymmetrical ankle bone, this plateosaurid-grade plant-eater could rear onto two legs to reach high conifer needles while walking comfortably on all fours when browsing low ferns.",
       habitat:
-        "Conifer-shaded Late Triassic river valleys alongside early herrerasaurian hunters.",
+        "Conifer-shaded Late Triassic river valleys of southern India alongside Nambalia, early turtles, and predatory archosaurs.",
+      discovery:
+        "Excavated in the Pranhita-Godavari Basin by the Indian Statistical Institute team; formally named in 2011 by Fernando Novas, Martín Ezcurra, Sankar Chatterjee, and T.S. Kutty. Status: Valid genus.",
     },
     {
       id: "11",
@@ -227,9 +247,11 @@
       mapPos: { x: 21.8, y: 47.4 },
       image: "assets/dinosaurs/11-rahiolisaurus-gujaratensis.jpg",
       story:
-        "Discovered in a remarkable bonebed at Rahioli containing multiple individuals of different ages, Rahiolisaurus was taller and more slender-limbed than Rajasaurus, suggesting possible pack or seasonal gathering behavior.",
+        "Discovered in a remarkable bonebed at Rahioli preserving at least seven individuals of varying ages, Rahiolisaurus was taller and more slender-limbed than its cousin Rajasaurus. Its multi-individual burial suggests possible group hunting or seasonal gathering.",
       habitat:
-        "Dinosaur nesting grounds and sandy floodplains in eastern Gujarat.",
+        "Prolific dinosaur nesting grounds and sandy riverbanks across eastern Gujarat, teeming with titanosaur eggs and hatchlings.",
+      discovery:
+        "Excavated in 1995–1997 in Kheda/Mahisagar district, Gujarat; described in 2010 by Fernando Novas, Sankar Chatterjee, Dhiraj Rudra, and P.M. Datta. Status: Valid genus.",
     },
     {
       id: "12",
@@ -248,9 +270,11 @@
       mapPos: { x: 17.5, y: 37.8 },
       image: "assets/dinosaurs/12-tharosaurus-indicus.jpg",
       story:
-        "Named after the Thar Desert, Tharosaurus is the oldest known diplodocoid and the first dicraeosaurid discovered in India—revealing that long-necked sauropods diversified along India's ancient Tethys coast.",
+        "Named after the Thar Desert, Tharosaurus was described in 2023 as India's first dicraeosaurid—characterized by shorter necks and tall neural-spine crests along the back. Its discovery indicates diplodocoid sauropods evolved early along India's western margin.",
       habitat:
-        "Warm Middle Jurassic coastal lagoons and fern-lined shorelines along the ancient Tethys Sea.",
+        "Warm Middle Jurassic coastal lagoons, shallow estuaries, and fern-lined shorelines bordering the ancient Tethys Ocean in western Rajasthan.",
+      discovery:
+        "Discovered in 2018 near Jethwai village, Jaisalmer by GSI and IIT Roorkee researchers; named in 2023 by Sunil Bajpai et al. Status: Recent discovery (taxonomic placement debated).",
     },
     {
       id: "13",
@@ -269,9 +293,11 @@
       mapPos: { x: 42.5, y: 59.6 },
       image: "assets/dinosaurs/13-maleriraptor-kuttyi.jpg",
       story:
-        "A nimble, early bipedal predator honoring Indian paleontologist T.S. Kutty. Its discovery bridges the gap between early South American herrerasaurids and later Triassic dinosaurs in India.",
+        "Named in 2025 after the Maleri Formation and Indian paleontologist T.S. Kutty, Maleriraptor was an agile, bipedal early carnivore with grasping three-fingered hands and a stiffened tail—bridging early South American herrerasaurians and later Triassic predators.",
       habitat:
-        "Seasonally wet Late Triassic riverbanks teeming with early rhynchosaurs and phytosaurs.",
+        "Seasonally wet Late Triassic riverbanks and mudflats populated by early reptiles, phytosaurs, and primitive plant-eaters.",
+      discovery:
+        "Originally collected decades earlier near Annaram in Telangana and re-examined in 2025 by Martín Ezcurra, Saswati Bandyopadhyay, and Fernando Novas. Status: Valid genus.",
     },
     {
       id: "14",
@@ -290,9 +316,11 @@
       mapPos: { x: 46.8, y: 64.5 },
       image: "assets/dinosaurs/14-nambalia-roychowdhurii.jpg",
       story:
-        "Found near Nambal village in the Pranhita-Godavari basin alongside Jaklapallisaurus, Nambalia shows how diverse early plant-eating dinosaurs already were in Late Triassic India.",
+        "Named for Nambal village and geologist Tapan Roy-Chowdhury, this basal sauropodomorph stood upright on muscular hind legs while wielding large curved thumb claws to pull down tough cycad fronds and defend against early predators.",
       habitat:
-        "Subtropical conifer and cycad woodlands bordering braided river channels.",
+        "Subtropical Late Triassic conifer and cycad woodlands bordering braided river channels alongside Jaklapallisaurus.",
+      discovery:
+        "Excavated in Telangana by the Indian Statistical Institute; formally described in 2011 by Fernando Novas, Martín Ezcurra, Sankar Chatterjee, and T.S. Kutty. Status: Valid genus.",
     },
     {
       id: "15",
@@ -311,9 +339,11 @@
       mapPos: { x: 40.4, y: 66.2 },
       image: "assets/dinosaurs/15-lamplughsaura-dharmaramensis.jpg",
       story:
-        "Named for geologist Pamela Lamplugh Robinson, Lamplughsaura was a sturdy quadrupedal pioneer of the sauropod lineage with curved thumb claws and thick, column-like legs.",
+        "Honoring British-Indian paleontology pioneer Pamela Lamplugh Robinson, Lamplughsaura was a heavily built Early Jurassic herbivore with thick column-like legs and large curved thumb claws, representing one of the earliest fully quadrupedal sauropod pioneers.",
       habitat:
-        "Early Jurassic floodplains recovering in the wake of the Triassic-Jurassic transition.",
+        "Early Jurassic floodplains and conifer river valleys recovering in the aftermath of the end-Triassic extinction, shared with Pradhania.",
+      discovery:
+        "Collected in the Pranhita-Godavari Valley in the 1960s; formally named in 2007 by T.S. Kutty, Sankar Chatterjee, Peter Galton, and Paul Upchurch. Status: Valid genus.",
     },
     {
       id: "16",
@@ -332,9 +362,11 @@
       mapPos: { x: 45.4, y: 60.2 },
       image: "assets/dinosaurs/16-dandakosaurus-indicus.jpg",
       story:
-        "Named after the historic Dandakaranya forest region, Dandakosaurus was an Early Jurassic carnivore that likely preyed on young Kotasaurus and Barapasaurus along the Kota rivers.",
+        "Named after the ancient Dandakaranya forest region of central-south India, Dandakosaurus was a substantial Early Jurassic meat-eater—one of the very few Jurassic theropods documented from the Indian subcontinent.",
       habitat:
-        "Lush riverine forests and limestone-rich lake margins of the Kota basin.",
+        "Lush Early Jurassic riverine forests and limestone-rich lake margins of the Kota basin, hunting young Kotasaurus and Barapasaurus.",
+      discovery:
+        "Recovered from the Kota Formation near Yamanpalli, Telangana and described in 1982 by P. Yadagiri. Status: Historically named (fragmentary; debated as ceratosaur/averostran).",
     },
     {
       id: "17",
@@ -353,9 +385,11 @@
       mapPos: { x: 46.2, y: 49.4 },
       image: "assets/dinosaurs/17-titanosaurus-indicus.jpg",
       story:
-        "The very first dinosaur species ever scientifically named from India—unearthed by William Henry Sleeman in Jabalpur in 1828 and later used by Richard Lydekker to establish the entire Titanosauria clade.",
+        "The very first dinosaur species ever scientifically named from India—and the namesake of the entire global Titanosauria group. Its ball-and-socket tail vertebrae fascinated Victorian scientists, though modern studies treat the genus itself as too fragmentary to diagnose cleanly.",
       habitat:
-        "Bara Simla Hill floodplains and palm-dotted Cretaceous riverbanks in central India.",
+        "Bara Simla Hill floodplains and palm-dotted Late Cretaceous riverbanks in central India, browsed alongside Jainosaurus and hunted by Indosuchus.",
+      discovery:
+        "Discovered in 1828 by Captain William Henry Sleeman at Jabalpur and formally named in 1877 by Richard Lydekker. Status: Historic type species (Nomen dubium).",
     },
     {
       id: "18",
@@ -374,9 +408,11 @@
       mapPos: { x: 42.4, y: 55.2 },
       image: "assets/dinosaurs/18-titanosaurus-blanfordi.jpg",
       story:
-        "Named after geologist W.T. Blanford from fossils at Pisdura in Maharashtra, this Late Cretaceous sauropod left abundant remains alongside fossilized freshwater mollusks and dinosaur eggs.",
+        "Named after Geological Survey of India pioneer William Thomas Blanford, this Late Cretaceous sauropod is known from distinctive elongated tail vertebrae found at Pisdura. Its fossils occur together with freshwater shells, turtle bones, and dinosaur egg fragments.",
       habitat:
-        "Broad alluvial river systems of the Wardha-Pranhita valley before the Deccan eruptions.",
+        "Broad alluvial river systems and tranquil oxbow lakes of the Wardha-Pranhita valley in eastern Maharashtra prior to peak Deccan volcanism.",
+      discovery:
+        "Collected by W.T. Blanford at Pisdura, Maharashtra in the 1860s–1870s and named by Richard Lydekker in 1879. Status: Historical taxon (Nomen dubium).",
     },
     {
       id: "19",
@@ -395,9 +431,11 @@
       mapPos: { x: 43.0, y: 64.8 },
       image: "assets/dinosaurs/19-pradhania-gracilis.jpg",
       story:
-        "A slender, graceful Early Jurassic sauropodomorph closely related to South Africa's Massospondylus, offering key evidence of Gondwanan land connections.",
+        "Named after fossil collector D. Pradhan, this slender, agile Early Jurassic herbivore was closely related to South Africa's Massospondylus. Its elongated neck vertebrae and lightly built limbs reflect the last flourish of prosauropods before giant sauropods took over.",
       habitat:
-        "Fern-carpeted Early Jurassic river valleys alongside early true sauropods like Lamplughsaura.",
+        "Fern-carpeted Early Jurassic river valleys and conifer woodlands alongside early quadrupedal sauropods such as Lamplughsaura.",
+      discovery:
+        "Excavated in Telangana by the Indian Statistical Institute; formally described in 2007 by T.S. Kutty, Sankar Chatterjee, Peter Galton, and Paul Upchurch. Status: Valid genus.",
     },
     {
       id: "20",
@@ -416,9 +454,11 @@
       mapPos: { x: 16.5, y: 47.0 },
       image: "assets/dinosaurs/20-ceratocaudia-antiqua.jpg",
       story:
-        "Described by IIT Bombay researchers, this diminutive neosauropod had a distinctive horn-like crest on its front tail vertebrae and ball-and-socket tail joints built for defensive whipping.",
+        "Meaning 'ancient horned tail', this diminutive Jurassic macronarian sauropod possessed a unique curved horn-like crest atop its front tail vertebrae and ball-and-socket tail joints—biomechanical adaptations that enabled rapid defensive tail-whipping.",
       habitat:
-        "Calm estuarine channels and cycad-lined coastal islands in the ancient Kachchh Basin.",
+        "Calm estuarine channels, coastal mudflats, and cycad-lined islands of the ancient Kachchh Basin bordering the Tethys Ocean.",
+      discovery:
+        "Discovered in the Khadir Uplift of Kutch, Gujarat and formally described in 2026 by Abhishek Natarajan, Suraj Bhosale, Nibedita Rakshit, and Sudipta Dasgupta (IIT Bombay). Status: Valid genus.",
     },
     {
       id: "21",
@@ -437,9 +477,11 @@
       mapPos: { x: 41.2, y: 81.8 },
       image: "assets/dinosaurs/21-bruhathkayosaurus-matleyi.jpg",
       story:
-        "Named 'huge-bodied lizard', Bruhathkayosaurus became legendary for estimates rivaling the largest sauropods ever—though extreme fossil weathering and loss of the original bones keep its true scale debated.",
+        "Derived from Sanskrit for 'huge-bodied lizard', Bruhathkayosaurus became world-famous after a 2-meter-long reported shin bone sparked estimates rivaling the largest sauropods ever. Extreme weathering and loss of the specimen leave its exact size and identity hotly debated.",
       habitat:
-        "Southern Indian coastal floodplains and palm-fringed river deltas near the Cretaceous sea.",
+        "Southern Indian coastal floodplains, braided deltas, and palm-fringed shorelines near the Late Cretaceous Bay of Bengal.",
+      discovery:
+        "Found in 1978 near Kallamedu village, Ariyalur, Tamil Nadu; named in 1989 by P. Yadagiri and K. Ayyasami. Status: Disputed / Nomen dubium.",
     },
     {
       id: "22",
@@ -454,13 +496,15 @@
       length: "~4 – 5 m (est.)",
       weight: "~1.5 tons (est.)",
       named: "Chakravarti, 1934",
-      fossils: "Isolated humerus bone from Chota Simla Hill",
+      fossils: "Isolated heavy humerus bone from Chota Simla Hill",
       mapPos: { x: 40.4, y: 45.2 },
       image: "assets/dinosaurs/22-brachypodosaurus-gravis.jpg",
       story:
-        "Described by D.K. Chakravarti from a heavy forelimb bone as an Indian armored dinosaur or stegosaur—one of the rare hints of armored herbivores in central India's Lameta beds.",
+        "Meaning 'heavy short-footed lizard', Brachypodosaurus was described from a thick, stocky forelimb bone initially interpreted as an Indian stegosaur or ankylosaur. Although too fragmentary to confirm its exact family, it remains a rare clue to armored dinosaurs in India.",
       habitat:
-        "Lowland cycad scrub and forested river margins around Jabalpur.",
+        "Lowland cycad scrub and forested river margins around Jabalpur, sharing territory with titanosaurs and abelisaurids.",
+      discovery:
+        "Found at Chota Simla Hill, Jabalpur and named by D.K. Chakravarti in 1934 (revised in 1935). Status: Nomen dubium.",
     },
     {
       id: "23",
@@ -479,9 +523,11 @@
       mapPos: { x: 44.8, y: 45.4 },
       image: "assets/dinosaurs/23-jubbulpuria-tenuis.jpg",
       story:
-        "Named after Jabalpur, this tiny nimble predator hunted insects and small vertebrates under the feet of massive titanosaurs.",
+        "Named after the colonial spelling of Jabalpur, Jubbulpuria was one of India's tiniest known predatory dinosaurs—a quick, lightweight hunter built for chasing lizards, early mammals, and large insects beneath the feet of towering titanosaurs.",
       habitat:
-        "Dry grassland edges and rocky river terraces of Late Cretaceous central India.",
+        "Dry grassland edges, sandy river terraces, and scrubland around central India's Lameta basins alongside Laevisuchus and Compsosuchus.",
+      discovery:
+        "Excavated by C.A. Matley at Bara Simla Hill, Jabalpur in the 1920s; named by Friedrich von Huene and Matley in 1933. Status: Historical taxon (Nomen dubium).",
     },
     {
       id: "24",
@@ -500,9 +546,11 @@
       mapPos: { x: 47.8, y: 47.0 },
       image: "assets/dinosaurs/24-compsosuchus-solus.jpg",
       story:
-        "Meaning 'pretty crocodile', Compsosuchus was a small-bodied theropod from Bara Simla Hill, now regarded as a likely relative of small Gondwanan noasaurids.",
+        "Meaning 'pretty solitary crocodile', Compsosuchus was described from a remarkably well-sculpted neck vertebra found in Jabalpur. Initially grouped with tiny Jurassic compsognathids, modern researchers place it among small Gondwanan abelisauroids.",
       habitat:
-        "Warm seasonal floodplains shared with diverse small theropods and lizards.",
+        "Warm seasonal floodplains and sandstone riverbanks populated by small reptiles, frogs, and diverse Cretaceous theropods.",
+      discovery:
+        "Collected at Bara Simla Hill, Jabalpur by C.A. Matley and described by Huene & Matley in 1933. Status: Historical taxon (Nomen dubium).",
     },
     {
       id: "25",
@@ -521,9 +569,11 @@
       mapPos: { x: 39.2, y: 50.8 },
       image: "assets/dinosaurs/25-coeluroides-largus.jpg",
       story:
-        "Described by von Huene and Matley as a medium-small predatory theropod from Jabalpur's famous Bara Simla bonebed.",
+        "Meaning 'large Coelurus-like form', Coeluroides was an athletic medium-small theropod known from hollow-walled dorsal vertebrae. Modern re-evaluations indicate it belongs to India's radiation of Late Cretaceous ceratosaurs and abelisauroids.",
       habitat:
-        "Open fern-dotted riverbanks along the ancient Narmada-Lameta drainage.",
+        "Open fern-dotted riverbanks and seasonal mudflats along the ancient Narmada-Lameta drainage.",
+      discovery:
+        "Excavated at Bara Simla Hill, Jabalpur by C.A. Matley in the 1920s and named in 1933 by Huene & Matley. Status: Historical taxon (Nomen dubium).",
     },
     {
       id: "26",
@@ -542,9 +592,11 @@
       mapPos: { x: 45.6, y: 51.6 },
       image: "assets/dinosaurs/26-dryptosauroides-grandis.jpg",
       story:
-        "Named for a superficial resemblance to North America's Dryptosaurus, modern studies place these robust vertebrae among India's Late Cretaceous abelisaurids.",
+        "Named for a perceived similarity to North America's Dryptosaurus, these six large, robustly built back vertebrae belonged to a formidable Indian carnivore—now recognized as a large abelisaurid closely related to Indosuchus and Rajasaurus.",
       habitat:
-        "Sandstone ridges and wooded river valleys frequented by nesting titanosaurs.",
+        "Sandstone ridges, open woodlands, and river valleys frequented by nesting titanosaurs such as Titanosaurus indicus and Jainosaurus.",
+      discovery:
+        "Collected at Bara Simla Hill, Jabalpur by C.A. Matley in 1917–1922 and formally named by Huene & Matley in 1933. Status: Historical taxon (Nomen dubium).",
     },
     {
       id: "27",
@@ -563,9 +615,11 @@
       mapPos: { x: 47.8, y: 49.8 },
       image: "assets/dinosaurs/27-ornithomimoides-mobilis.jpg",
       story:
-        "Originally thought to resemble swift ostrich-mimic dinosaurs, Ornithomimoides is now recognized as a slender Gondwanan abelisauroid runner.",
+        "Originally named for a supposed resemblance to swift 'ostrich-mimic' ornithomimids, Ornithomimoides is now interpreted as a fast-running Gondwanan abelisauroid theropod—showing how diverse small predators were in Cretaceous India.",
       habitat:
-        "Semi-arid alluvial flats and scrubland of Late Cretaceous central India.",
+        "Semi-arid alluvial flats and scrubland of Late Cretaceous central India beneath dry seasonal skies.",
+      discovery:
+        "Recovered from Bara Simla Hill, Jabalpur by C.A. Matley and described in 1933 by Huene & Matley alongside a second species, O. barasimlensis. Status: Historical taxon (Nomen dubium).",
     },
     {
       id: "28",
@@ -584,9 +638,11 @@
       mapPos: { x: 41.8, y: 52.2 },
       image: "assets/dinosaurs/28-orthogoniosaurus-matleyi.jpg",
       story:
-        "Described by Indian geologist H.C. Das-Gupta in 1931 from a distinctive straight-edged predatory tooth found in Jabalpur's Lameta beds.",
+        "Meaning 'right-angled lizard' for its straight, steep-edged serrated blade, Orthogoniosaurus was named in 1931 by pioneering Indian geologist Hem Chandra Das-Gupta—one of the earliest dinosaur genera named by an Indian scientist.",
       habitat:
-        "Dry riverbanks and Deccan volcanic-margin basins.",
+        "Dry riverbanks and Deccan volcanic-margin floodplains across central India during the Maastrichtian stage.",
+      discovery:
+        "Described by H.C. Das-Gupta (Presidency College, Calcutta) in 1931 from a Lameta Formation tooth in Jabalpur. Status: Historical taxon (Nomen dubium).",
     },
     {
       id: "29",
@@ -605,9 +661,11 @@
       mapPos: { x: 37.2, y: 46.2 },
       image: "assets/dinosaurs/29-lametasaurus-indicus.jpg",
       story:
-        "Originally pictured as an armored dinosaur because armor scutes were found alongside theropod limb bones; modern paleontologists consider it a mixed fossil assemblage of abelisaurid and titanosaur/crocodilian remains.",
+        "Named in 1923 as an armored dinosaur because bony armor scutes were found alongside pelvic and shin bones, Lametasaurus was later recognized as a classic fossil 'chimera'—a natural mix of abelisaurid predator bones with titanosaur or crocodilian armor.",
       habitat:
-        "Bara Simla Hill's dense mixed fossil bonebeds where multiple species accumulated.",
+        "Bara Simla Hill's dense mixed fossil bonebeds where seasonal floods washed multiple species together.",
+      discovery:
+        "Excavated in 1917–1919 at Bara Simla Hill and named by Charles Alfred Matley in 1923. Status: Historical composite / Nomen dubium.",
     },
     {
       id: "30",
@@ -626,9 +684,11 @@
       mapPos: { x: 38.8, y: 83.8 },
       image: "assets/dinosaurs/30-dravidosaurus-blanfordi.jpg",
       story:
-        "Historically celebrated as the last surviving stegosaur from southern India, though later re-examinations of the marine limestone beds suggest the weathered bones likely belonged to a plesiosaur.",
+        "Described in 1979 and long celebrated in textbooks as the last surviving stegosaur from southern India, Dravidosaurus sparked major debate when later re-examinations of its weathered bones and marine limestone rocks suggested it may actually have been a plesiosaur.",
       habitat:
-        "Shallow coastal marine and estuarine sediments along Tamil Nadu's Cretaceous shoreline.",
+        "Shallow coastal marine limestones and estuarine sediments along Tamil Nadu's Late Cretaceous shoreline.",
+      discovery:
+        "Found near Siruganur/Ariyalur, Tamil Nadu and named by P. Yadagiri & K. Ayyasami in 1979; reassessed as a possible plesiosaur in 1996. Status: Debated.",
     },
   ];
 
@@ -673,6 +733,7 @@
   const modalFossils = document.getElementById("modalFossils");
   const modalStory = document.getElementById("modalStory");
   const modalHabitat = document.getElementById("modalHabitat");
+  const modalDiscovery = document.getElementById("modalDiscovery");
   const modalPrevBtn = document.getElementById("modalPrevBtn");
   const modalDownloadBtn = document.getElementById("modalDownloadBtn");
   const modalNextBtn = document.getElementById("modalNextBtn");
@@ -1029,7 +1090,7 @@
         drawWrappedText(ctx, value, sx, sy + 27, colW - 22, 24, 2);
       });
 
-      const divY = detY + 286;
+      const divY = detY + 266;
       ctx.strokeStyle = "rgba(44, 39, 33, 0.12)";
       ctx.beginPath();
       ctx.moveTo(detX + 34, divY);
@@ -1037,29 +1098,64 @@
       ctx.stroke();
 
       ctx.fillStyle = "#597058";
-      ctx.font = '600 15px "Plus Jakarta Sans", system-ui, sans-serif';
-      ctx.fillText("FIELD NOTES & ANATOMY", detX + 34, divY + 44);
+      ctx.font = '600 14px "Plus Jakarta Sans", system-ui, sans-serif';
+      ctx.fillText("FIELD NOTES & ANATOMY", detX + 34, divY + 38);
 
       ctx.fillStyle = "#3f3830";
-      ctx.font = '400 22px "Plus Jakarta Sans", system-ui, sans-serif';
+      ctx.font = '400 20.5px "Plus Jakarta Sans", system-ui, sans-serif';
       let nextY = drawWrappedText(
         ctx,
         dino.story,
         detX + 34,
-        divY + 80,
+        divY + 68,
         detW - 68,
-        34,
+        30,
         5
       );
 
-      nextY += 26;
+      nextY += 18;
       ctx.fillStyle = "#597058";
-      ctx.font = '600 15px "Plus Jakarta Sans", system-ui, sans-serif';
-      ctx.fillText("PREHISTORIC HABITAT", detX + 34, nextY);
+      ctx.font = '600 14px "Plus Jakarta Sans", system-ui, sans-serif';
+      ctx.fillText("PREHISTORIC HABITAT & COEXISTING FAUNA", detX + 34, nextY);
 
       ctx.fillStyle = "#3f3830";
-      ctx.font = '400 22px "Plus Jakarta Sans", system-ui, sans-serif';
-      drawWrappedText(ctx, dino.habitat, detX + 34, nextY + 36, detW - 68, 34, 4);
+      ctx.font = '400 20.5px "Plus Jakarta Sans", system-ui, sans-serif';
+      const habitatEndY = drawWrappedText(
+        ctx,
+        dino.habitat,
+        detX + 34,
+        nextY + 30,
+        detW - 68,
+        30,
+        4
+      );
+
+      // Highlighted Discovery & Significance Callout Box
+      const boxY = Math.max(detY + 644, habitatEndY + 14);
+      const boxH = detY + detH - 24 - boxY;
+      if (boxH >= 96) {
+        ctx.fillStyle = "#f3ede0";
+        traceRoundRect(ctx, detX + 34, boxY, detW - 68, boxH, 12);
+        ctx.fill();
+        ctx.strokeStyle = "rgba(44, 39, 33, 0.12)";
+        ctx.stroke();
+
+        ctx.fillStyle = "#a96749";
+        ctx.font = '600 13.5px "Plus Jakarta Sans", system-ui, sans-serif';
+        ctx.fillText("DISCOVERY & SCIENTIFIC SIGNIFICANCE", detX + 54, boxY + 30);
+
+        ctx.fillStyle = "#2c2721";
+        ctx.font = '500 18.5px "Plus Jakarta Sans", system-ui, sans-serif';
+        drawWrappedText(
+          ctx,
+          dino.discovery,
+          detX + 54,
+          boxY + 58,
+          detW - 108,
+          26,
+          3
+        );
+      }
 
       // Footer attribution
       ctx.fillStyle = "#6a6154";
@@ -1205,6 +1301,7 @@
     modalFossils.textContent = dino.fossils;
     modalStory.textContent = dino.story;
     modalHabitat.textContent = dino.habitat;
+    modalDiscovery.textContent = dino.discovery;
 
     plateModal.classList.remove("hidden");
     document.body.style.overflow = "hidden";

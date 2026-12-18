@@ -672,6 +672,10 @@ body {
   color: var(--ink-soft);
   line-height: 1.55;
   flex: 1;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
 .plate-card-footer {
@@ -794,27 +798,56 @@ body {
   margin-bottom: 12px;
 }
 
-.skill-tags {
+.connect-block {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+.connect-heading {
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--sage);
+  margin-bottom: 10px;
+}
+
+.connect-links {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin-top: 16px;
 }
 
-.skill-tag {
-  font-size: 11.5px;
+.connect-link {
+  display: inline-flex;
+  align-items: center;
+  font-size: 12px;
   font-weight: 500;
-  padding: 5px 12px;
+  padding: 7px 14px;
   border-radius: 999px;
-  background: var(--bg-paper);
+  text-decoration: none;
   border: 1px solid var(--border);
+  transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+}
+
+.connect-link.connect-active {
+  background: var(--bg-paper);
   color: var(--ink);
 }
 
-.skill-tag.skill-accent {
-  background: rgba(89, 112, 88, 0.12);
-  border-color: rgba(89, 112, 88, 0.25);
-  color: var(--sage);
+.connect-link.connect-active:hover {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--bg-paper);
+  transform: translateY(-1px);
+}
+
+.connect-link.connect-soon {
+  background: rgba(235, 227, 210, 0.45);
+  border-style: dashed;
+  color: var(--ink-soft);
+  opacity: 0.78;
 }
 
 /* About Journal Card */
@@ -1023,6 +1056,18 @@ body {
 .book-story {
   font-size: 14px;
   color: var(--ink-soft);
+}
+
+.discovery-callout {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--bg-paper);
+  border: 1px solid var(--border);
+}
+
+.discovery-callout h4 {
+  margin-top: 0;
 }
 
 .book-pager {

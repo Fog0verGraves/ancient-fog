@@ -30,7 +30,7 @@
     <nav class="nav-links" aria-label="Primary">
       <a href="#indiaMapSection">India Map</a>
       <a href="#archive">Field Plates</a>
-      <a href="#about">About</a>
+      <a href="#creator">Creator</a>
       <button id="toggleTrailBtn" class="trail-toggle" type="button" aria-pressed="true">
         Trail: On
       </button>
@@ -136,6 +136,9 @@
               <button id="spotOpenBookBtn" class="btn-soft" type="button">
                 Open Full Field Book
               </button>
+              <button id="spotDownloadBtn" class="btn-outline" type="button">
+                Download Card
+              </button>
             </div>
           </div>
         </aside>
@@ -167,11 +170,58 @@
         </p>
       </div>
     </section>
+
+    <!-- About the Creator Section -->
+    <section id="creator" class="creator-section">
+      <div class="creator-card">
+        <div class="creator-photo-frame">
+          <img
+            src="assets/creator-arman.jpg"
+            alt="Md Arman Alam, creator of Ancient Fog"
+            class="creator-photo"
+          />
+        </div>
+
+        <div class="creator-body">
+          <p class="eyebrow">ABOUT THE CREATOR</p>
+          <h2 class="creator-name">Md Arman Alam</h2>
+          <p class="creator-role">
+            B.Tech CSE Student &middot; Shri Phanishwar Nath Renu Engineering College (Bihar Engineering University)
+          </p>
+
+          <p class="creator-bio">
+            Hi, I&rsquo;m Md Arman Alam, a 20-year-old B.Tech Computer Science and Engineering student
+            at Shri Phanishwar Nath Renu Engineering College, affiliated with Bihar Engineering University.
+            I&rsquo;m passionate about technology, programming, and web development, with a growing
+            interest in cybersecurity and software engineering.
+          </p>
+          <p class="creator-bio">
+            Beyond academics, I&rsquo;m interested in fitness, personal development, reading, and exploring
+            new technologies. I&rsquo;m a curious learner who enjoys understanding how things work,
+            solving problems, and turning ideas into reality—aiming to become a skilled developer
+            and build meaningful projects that make a difference.
+          </p>
+
+          <div class="skill-tags" aria-label="Technical skills">
+            <span class="skill-tag">C</span>
+            <span class="skill-tag">C++</span>
+            <span class="skill-tag">Java</span>
+            <span class="skill-tag">Python</span>
+            <span class="skill-tag">HTML</span>
+            <span class="skill-tag">CSS</span>
+            <span class="skill-tag">JavaScript</span>
+            <span class="skill-tag skill-accent">Web Development</span>
+            <span class="skill-tag skill-accent">Cybersecurity</span>
+            <span class="skill-tag skill-accent">Software Engineering</span>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
-    <span>Ancient Fog &middot; Indian Dinosaur Field Archive</span>
-    <span>30 Illustrated Species</span>
+    <span>Ancient Fog &middot; Curated by Md Arman Alam</span>
+    <span>30 Illustrated Indian Dinosaurs</span>
   </footer>
 
   <!-- Big Two-Page Book Modal -->
@@ -240,8 +290,9 @@
         </div>
 
         <div class="book-pager">
-          <button id="modalPrevBtn" class="btn-outline btn-sm" type="button">&larr; Previous Plate</button>
-          <button id="modalNextBtn" class="btn-outline btn-sm" type="button">Next Plate &rarr;</button>
+          <button id="modalPrevBtn" class="btn-outline btn-sm" type="button">&larr; Previous</button>
+          <button id="modalDownloadBtn" class="btn-soft btn-sm" type="button">Download Card</button>
+          <button id="modalNextBtn" class="btn-outline btn-sm" type="button">Next &rarr;</button>
         </div>
       </div>
     </article>

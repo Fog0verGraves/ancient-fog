@@ -567,8 +567,16 @@ body {
   margin-bottom: 18px;
 }
 
-.spotlight-actions .btn-soft {
+.spotlight-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.spotlight-actions .btn-soft,
+.spotlight-actions .btn-outline {
   width: 100%;
+  padding: 11px 14px;
 }
 
 /* Bigger, Richer Archive Info Cards */
@@ -668,17 +676,145 @@ body {
 
 .plate-card-footer {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
+  flex-direction: column;
   gap: 10px;
   font-size: 12px;
   color: var(--ink-soft);
-  padding-top: 4px;
+  padding-top: 6px;
 }
 
-.plate-open-link {
+.plate-region-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.plate-card-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.plate-open-btn,
+.plate-download-btn {
+  font-family: var(--font-sans);
+  font-size: 12px;
   font-weight: 600;
+  border-radius: 999px;
+  padding: 7px 14px;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.plate-open-btn {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--ink);
+}
+
+.plate-open-btn:hover {
+  background: var(--bg-paper);
+  border-color: rgba(44, 39, 33, 0.28);
+}
+
+.plate-download-btn {
+  background: var(--ink);
+  border: 1px solid var(--ink);
+  color: var(--bg-paper);
+}
+
+.plate-download-btn:hover {
+  background: var(--terracotta);
+  border-color: var(--terracotta);
+}
+
+.plate-download-btn:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+/* Creator Section */
+.creator-section {
+  position: relative;
+  z-index: 20;
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: 20px 24px 72px;
+}
+
+.creator-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  padding: clamp(24px, 4vw, 42px);
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: clamp(22px, 4vw, 40px);
+  align-items: center;
+  box-shadow: 0 18px 42px rgba(44, 39, 33, 0.05);
+}
+
+.creator-photo-frame {
+  background: var(--bg-paper);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 10px;
+}
+
+.creator-photo {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1.08;
+  object-fit: cover;
+  object-position: center 20%;
+  border-radius: 10px;
+}
+
+.creator-name {
+  font-family: var(--font-serif);
+  font-size: clamp(32px, 4vw, 42px);
+  font-weight: 500;
+  line-height: 1.06;
+  margin-bottom: 4px;
+}
+
+.creator-role {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 18px;
   color: var(--terracotta);
+  margin-bottom: 16px;
+}
+
+.creator-bio {
+  font-size: 14.5px;
+  color: var(--ink-soft);
+  margin-bottom: 12px;
+}
+
+.skill-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.skill-tag {
+  font-size: 11.5px;
+  font-weight: 500;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--bg-paper);
+  border: 1px solid var(--border);
+  color: var(--ink);
+}
+
+.skill-tag.skill-accent {
+  background: rgba(89, 112, 88, 0.12);
+  border-color: rgba(89, 112, 88, 0.25);
+  color: var(--sage);
 }
 
 /* About Journal Card */
@@ -916,6 +1052,15 @@ body {
     border-right: none;
     border-bottom: 1px solid var(--border);
     padding: 20px;
+  }
+
+  .creator-card {
+    grid-template-columns: 1fr;
+  }
+
+  .creator-photo-frame {
+    max-width: 260px;
+    margin: 0 auto;
   }
 }
 

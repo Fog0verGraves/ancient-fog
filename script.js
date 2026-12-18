@@ -650,6 +650,7 @@
   const spotDiet = document.getElementById("spotDiet");
   const spotSummary = document.getElementById("spotSummary");
   const spotOpenBookBtn = document.getElementById("spotOpenBookBtn");
+  const spotDownloadBtn = document.getElementById("spotDownloadBtn");
 
   const plateGrid = document.getElementById("plateGrid");
 
@@ -673,6 +674,7 @@
   const modalStory = document.getElementById("modalStory");
   const modalHabitat = document.getElementById("modalHabitat");
   const modalPrevBtn = document.getElementById("modalPrevBtn");
+  const modalDownloadBtn = document.getElementById("modalDownloadBtn");
   const modalNextBtn = document.getElementById("modalNextBtn");
 
   let activeSpotlightIndex = 0;
@@ -775,13 +777,353 @@
     openModal(activeSpotlightIndex);
   });
 
+  spotDownloadBtn.addEventListener("click", () => {
+    downloadDinoCard(DINOSAURS[activeSpotlightIndex], spotDownloadBtn);
+  });
+
+  // Canvas Field-Card Poster Generator (Name + Plate, Pinned India Map, Full Details)
+  function loadImageAsync(src) {
+    return new Promise((resolve, reject) => {
+      const img = new Image();
+      img.onload = () => resolve(img);
+      img.onerror = () => reject(new Error(`Failed to load ${src}`));
+      img.src = src;
+    });
+  }
+
+  function traceRoundRect(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+
+  function drawWrappedText(ctx, text, x, y, maxWidth, lineHeight, maxLines = 10) {
+    const words = String(text).split(/\s+/);
+    let line = "";
+    let currentY = y;
+    let linesDrawn = 0;
+
+    for (let i = 0; i < words.length; i++) {
+      const testLine = line ? `${line} ${words[i]}` : words[i];
+      if (ctx.measureText(testLine).width > maxWidth && line) {
+        linesDrawn++;
+        if (linesDrawn >= maxLines) {
+          ctx.fillText(`${line}...`, x, currentY);
+          return currentY + lineHeight;
+        }
+        ctx.fillText(line, x, currentY);
+        line = words[i];
+        currentY += lineHeight;
+      } else {
+        line = testLine;
+      }
+    }
+    if (line) {
+      ctx.fillText(line, x, currentY);
+      currentY += lineHeight;
+    }
+    return currentY;
+  }
+
+  async function downloadDinoCard(dino, triggerBtn) {
+    const originalLabel = triggerBtn ? triggerBtn.textContent : "";
+    if (triggerBtn) {
+      triggerBtn.disabled = true;
+      triggerBtn.textContent = "Rendering...";
+    }
+
+    try {
+      if (document.fonts && document.fonts.ready) {
+        await document.fonts.ready;
+      }
+
+      const [dinoImg, mapImg] = await Promise.all([
+        loadImageAsync(dino.image),
+        loadImageAsync("assets/india-map-watercolor.jpg"),
+      ]);
+
+      const W = 1400;
+      const H = 1740;
+      const canvas = document.createElement("canvas");
+      canvas.width = W;
+      canvas.height = H;
+      const ctx = canvas.getContext("2d");
+
+      // Background parchment & outer frame
+      ctx.fillStyle = "#f6f1e6";
+      ctx.fillRect(0, 0, W, H);
+
+      ctx.strokeStyle = "rgba(44, 39, 33, 0.18)";
+      ctx.lineWidth = 2;
+      traceRoundRect(ctx, 28, 28, W - 56, H - 56, 22);
+      ctx.stroke();
+
+      // Header bar
+      ctx.fillStyle = "#597058";
+      ctx.font = '600 18px "Plus Jakarta Sans", system-ui, sans-serif';
+      ctx.fillText("ANCIENT FOG  ·  PREHISTORIC INDIA ARCHIVE", 68, 86);
+
+      ctx.textAlign = "right";
+      ctx.fillStyle = "#a96749";
+      ctx.fillText(`PLATE ${dino.id}  ·  ${dino.diet.toUpperCase()}`, W - 68, 86);
+      ctx.textAlign = "left";
+
+      ctx.strokeStyle = "rgba(44, 39, 33, 0.12)";
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(68, 104);
+      ctx.lineTo(W - 68, 104);
+      ctx.stroke();
+
+      // TOP-LEFT PANEL: Name + Dinosaur Watercolor Plate
+      const leftX = 68;
+      const topY = 124;
+      const leftW = 760;
+      const topH = 668;
+
+      ctx.fillStyle = "#fcf9f2";
+      traceRoundRect(ctx, leftX, topY, leftW, topH, 18);
+      ctx.fill();
+      ctx.strokeStyle = "rgba(44, 39, 33, 0.14)";
+      ctx.stroke();
+
+      ctx.fillStyle = "#2c2721";
+      ctx.font = '500 42px "Cormorant Garamond", Georgia, serif';
+      ctx.fillText(dino.name, leftX + 26, topY + 54);
+
+      ctx.fillStyle = "#a96749";
+      ctx.font = 'italic 400 24px "Cormorant Garamond", Georgia, serif';
+      ctx.fillText(dino.group, leftX + 26, topY + 86);
+
+      const dinoImgX = leftX + 24;
+      const dinoImgY = topY + 108;
+      const dinoImgW = 712;
+      const dinoImgH = 534; // Exact 4:3
+
+      ctx.save();
+      traceRoundRect(ctx, dinoImgX, dinoImgY, dinoImgW, dinoImgH, 12);
+      ctx.clip();
+      ctx.drawImage(dinoImg, dinoImgX, dinoImgY, dinoImgW, dinoImgH);
+      ctx.restore();
+
+      ctx.strokeStyle = "rgba(44, 39, 33, 0.12)";
+      traceRoundRect(ctx, dinoImgX, dinoImgY, dinoImgW, dinoImgH, 12);
+      ctx.stroke();
+
+      // TOP-RIGHT PANEL: Pinned Watercolor Map ("Where It Was Found")
+      const rightX = 852;
+      const rightW = 480;
+
+      ctx.fillStyle = "#fcf9f2";
+      traceRoundRect(ctx, rightX, topY, rightW, topH, 18);
+      ctx.fill();
+      ctx.strokeStyle = "rgba(44, 39, 33, 0.14)";
+      ctx.stroke();
+
+      ctx.fillStyle = "#597058";
+      ctx.font = '600 15px "Plus Jakarta Sans", system-ui, sans-serif';
+      ctx.fillText("WHERE IT WAS FOUND", rightX + 26, topY + 40);
+
+      ctx.fillStyle = "#2c2721";
+      ctx.font = '500 24px "Cormorant Garamond", Georgia, serif';
+      ctx.fillText(dino.region, rightX + 26, topY + 72);
+
+      const mapW = 372;
+      const mapH = 496; // Exact 3:4
+      const mapX = rightX + (rightW - mapW) / 2;
+      const mapY = topY + 96;
+
+      ctx.save();
+      traceRoundRect(ctx, mapX, mapY, mapW, mapH, 12);
+      ctx.clip();
+      ctx.drawImage(mapImg, mapX, mapY, mapW, mapH);
+
+      // Pin on India map
+      const pinX = mapX + (dino.mapPos.x / 100) * mapW;
+      const pinY = mapY + (dino.mapPos.y / 100) * mapH;
+
+      ctx.fillStyle = "rgba(169, 103, 73, 0.28)";
+      ctx.beginPath();
+      ctx.arc(pinX, pinY, 20, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = "#a96749";
+      ctx.beginPath();
+      ctx.arc(pinX, pinY, 10, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.strokeStyle = "#fdfaf3";
+      ctx.lineWidth = 3;
+      ctx.stroke();
+
+      // Pin label tag
+      const tagText = dino.region.split(",")[0];
+      ctx.font = '600 13px "Plus Jakarta Sans", system-ui, sans-serif';
+      const tagW = ctx.measureText(tagText).width + 20;
+      const tagH = 26;
+      const tagX = Math.max(mapX + 8, Math.min(mapX + mapW - tagW - 8, pinX - tagW / 2));
+      const tagY = pinY > mapY + 48 ? pinY - 40 : pinY + 18;
+
+      ctx.fillStyle = "#2c2721";
+      traceRoundRect(ctx, tagX, tagY, tagW, tagH, 6);
+      ctx.fill();
+      ctx.fillStyle = "#f6f1e6";
+      ctx.fillText(tagText, tagX + 10, tagY + 17);
+      ctx.restore();
+
+      ctx.strokeStyle = "rgba(44, 39, 33, 0.12)";
+      ctx.lineWidth = 1.5;
+      traceRoundRect(ctx, mapX, mapY, mapW, mapH, 12);
+      ctx.stroke();
+
+      ctx.fillStyle = "#6a6154";
+      ctx.font = 'italic 400 20px "Cormorant Garamond", Georgia, serif';
+      ctx.textAlign = "center";
+      ctx.fillText(dino.formation, rightX + rightW / 2, topY + topH - 28);
+      ctx.textAlign = "left";
+
+      // BOTTOM WIDE PANEL: Full Details
+      const detX = 68;
+      const detY = 816;
+      const detW = 1264;
+      const detH = 824;
+
+      ctx.fillStyle = "#fcf9f2";
+      traceRoundRect(ctx, detX, detY, detW, detH, 18);
+      ctx.fill();
+      ctx.strokeStyle = "rgba(44, 39, 33, 0.14)";
+      ctx.stroke();
+
+      ctx.fillStyle = "#597058";
+      ctx.font = '600 15px "Plus Jakarta Sans", system-ui, sans-serif';
+      ctx.fillText("FIELD SPECIMEN DETAILS", detX + 34, detY + 44);
+
+      const specs = [
+        ["GEOLOGICAL ERA", dino.era],
+        ["FOSSIL REGION", dino.region],
+        ["FORMATION", dino.formation],
+        ["DIET", dino.diet],
+        ["EST. LENGTH", dino.length],
+        ["EST. WEIGHT", dino.weight],
+        ["NAMED BY", dino.named],
+        ["FOSSIL MATERIAL", dino.fossils],
+      ];
+
+      const colW = (detW - 68) / 4;
+      specs.forEach(([label, value], i) => {
+        const col = i % 4;
+        const row = Math.floor(i / 4);
+        const sx = detX + 34 + col * colW;
+        const sy = detY + 86 + row * 94;
+
+        ctx.fillStyle = "#597058";
+        ctx.font = '600 13px "Plus Jakarta Sans", system-ui, sans-serif';
+        ctx.fillText(label, sx, sy);
+
+        ctx.fillStyle = "#2c2721";
+        ctx.font = '500 19px "Plus Jakarta Sans", system-ui, sans-serif';
+        drawWrappedText(ctx, value, sx, sy + 27, colW - 22, 24, 2);
+      });
+
+      const divY = detY + 286;
+      ctx.strokeStyle = "rgba(44, 39, 33, 0.12)";
+      ctx.beginPath();
+      ctx.moveTo(detX + 34, divY);
+      ctx.lineTo(detX + detW - 34, divY);
+      ctx.stroke();
+
+      ctx.fillStyle = "#597058";
+      ctx.font = '600 15px "Plus Jakarta Sans", system-ui, sans-serif';
+      ctx.fillText("FIELD NOTES & ANATOMY", detX + 34, divY + 44);
+
+      ctx.fillStyle = "#3f3830";
+      ctx.font = '400 22px "Plus Jakarta Sans", system-ui, sans-serif';
+      let nextY = drawWrappedText(
+        ctx,
+        dino.story,
+        detX + 34,
+        divY + 80,
+        detW - 68,
+        34,
+        5
+      );
+
+      nextY += 26;
+      ctx.fillStyle = "#597058";
+      ctx.font = '600 15px "Plus Jakarta Sans", system-ui, sans-serif';
+      ctx.fillText("PREHISTORIC HABITAT", detX + 34, nextY);
+
+      ctx.fillStyle = "#3f3830";
+      ctx.font = '400 22px "Plus Jakarta Sans", system-ui, sans-serif';
+      drawWrappedText(ctx, dino.habitat, detX + 34, nextY + 36, detW - 68, 34, 4);
+
+      // Footer attribution
+      ctx.fillStyle = "#6a6154";
+      ctx.font = '500 16px "Plus Jakarta Sans", system-ui, sans-serif';
+      ctx.fillText("Ancient Fog  ·  Indian Dinosaur Field Archive", 68, H - 56);
+
+      ctx.textAlign = "right";
+      ctx.fillText("Curated by Md Arman Alam", W - 68, H - 56);
+      ctx.textAlign = "left";
+
+      const slug = dino.name.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+      const filename = `${dino.id}-${slug}-field-card.png`;
+
+      const blob = await new Promise((resolve, reject) => {
+        try {
+          canvas.toBlob((b) => (b ? resolve(b) : reject(new Error("Export failed"))), "image/png");
+        } catch (err) {
+          reject(err);
+        }
+      });
+
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = filename;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
+
+      if (triggerBtn) {
+        triggerBtn.textContent = "Saved!";
+        setTimeout(() => {
+          triggerBtn.textContent = originalLabel;
+          triggerBtn.disabled = false;
+        }, 1200);
+        return;
+      }
+    } catch {
+      // Fallback on restricted file:// origins where canvas export is blocked
+      const link = document.createElement("a");
+      link.href = dino.image;
+      link.download = `${dino.id}-${dino.shortName.toLowerCase().replace(/\s+/g, "-")}.jpg`;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+    }
+
+    if (triggerBtn) {
+      triggerBtn.textContent = originalLabel;
+      triggerBtn.disabled = false;
+    }
+  }
+
   // Render Bigger, Richer Archive Cards
   function renderGrid() {
     plateGrid.innerHTML = "";
     DINOSAURS.forEach((dino, index) => {
-      const card = document.createElement("button");
-      card.type = "button";
+      const card = document.createElement("article");
       card.className = "plate-card";
+      card.tabIndex = 0;
+      card.setAttribute("role", "button");
+      card.setAttribute("aria-label", `Open field journal for ${dino.name}`);
+
       card.innerHTML = `
         <img src="${dino.image}" alt="${dino.name} watercolor plate" loading="lazy" />
         <div class="plate-meta">
@@ -806,11 +1148,37 @@
         </div>
         <p class="plate-excerpt">${dino.story}</p>
         <div class="plate-card-footer">
-          <span>${dino.region}</span>
-          <span class="plate-open-link">Open Journal &rarr;</span>
+          <div class="plate-region-row">
+            <span>${dino.region}</span>
+          </div>
+          <div class="plate-card-actions">
+            <button type="button" class="plate-open-btn">Open Journal &rarr;</button>
+            <button type="button" class="plate-download-btn">Download Card</button>
+          </div>
         </div>
       `;
+
+      const openBtn = card.querySelector(".plate-open-btn");
+      const downloadBtn = card.querySelector(".plate-download-btn");
+
+      openBtn.addEventListener("click", (event) => {
+        event.stopPropagation();
+        openModal(index);
+      });
+
+      downloadBtn.addEventListener("click", (event) => {
+        event.stopPropagation();
+        downloadDinoCard(dino, downloadBtn);
+      });
+
       card.addEventListener("click", () => openModal(index));
+      card.addEventListener("keydown", (event) => {
+        if (event.target === card && (event.key === "Enter" || event.key === " ")) {
+          event.preventDefault();
+          openModal(index);
+        }
+      });
+
       plateGrid.appendChild(card);
     });
   }
@@ -850,6 +1218,9 @@
   modalBackdrop.addEventListener("click", closeModal);
   modalCloseBtn.addEventListener("click", closeModal);
   modalPrevBtn.addEventListener("click", () => openModal(activeModalIndex - 1));
+  modalDownloadBtn.addEventListener("click", () => {
+    downloadDinoCard(DINOSAURS[activeModalIndex], modalDownloadBtn);
+  });
   modalNextBtn.addEventListener("click", () => openModal(activeModalIndex + 1));
 
   document.addEventListener("keydown", (event) => {

@@ -24,6 +24,9 @@ for (const vp of VIEWPORTS) {
 
       await page.goto("/");
       await expect(page.locator("#plateGrid .plate-card")).toHaveCount(30);
+      await expect(page.locator("#sitesGrid .site-card")).toHaveCount(11);
+      await expect(page.locator(".map-site-pin.is-active")).toHaveCount(5);
+      await expect(page.locator(".map-site-pin.is-historic")).toHaveCount(6);
 
       // Verify zero horizontal overflow
       const overflow = await page.evaluate(
@@ -81,6 +84,19 @@ for (const vp of VIEWPORTS) {
       // Escape closes modal
       await page.keyboard.press("Escape");
       await expect(page.locator("#plateModal")).toBeHidden();
+
+      // Test Sites filter row and Pickaxe -> Spotlight Dig-Site swap
+      await page.click('.site-filter-pill[data-site-filter="active"]');
+      await expect(page.locator("#sitesGrid .site-card")).toHaveCount(5);
+      await page.click('.site-filter-pill[data-site-filter="historic"]');
+      await expect(page.locator("#sitesGrid .site-card")).toHaveCount(6);
+      await page.click('.site-filter-pill[data-site-filter="all"]');
+
+      await page.click('.map-site-pin[data-site-id="02-balasinor-raiyoli"]');
+      await expect(page.locator("#mapSpotlightCard")).toHaveClass(/is-site-mode/);
+      await expect(page.locator("#spotName")).toContainText("Balasinor");
+      await page.click("#spotBackToDinoBtn");
+      await expect(page.locator("#mapSpotlightCard")).not.toHaveClass(/is-site-mode/);
     });
   });
 }

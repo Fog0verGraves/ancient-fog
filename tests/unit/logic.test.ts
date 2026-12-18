@@ -1,17 +1,22 @@
 import fs from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import type { AppState, Dinosaur } from "../../src/types.js";
+import type { AppState, Dinosaur, PaleontologySite } from "../../src/types.js";
 import {
   filterAndSortDinosaurs,
   hydrateStateFromSearch,
   serializeStateToQuery,
 } from "../../src/js/state.js";
 import { clusterMapMarkers, getTooltipEdgeClass } from "../../src/js/map.js";
+import { filterSites } from "../../src/js/sites.js";
 
 const dinosaurs = JSON.parse(
   fs.readFileSync(path.join(process.cwd(), "public/data/dinosaurs.json"), "utf8")
 ) as Dinosaur[];
+
+const sites = JSON.parse(
+  fs.readFileSync(path.join(process.cwd(), "public/data/expeditions.json"), "utf8")
+) as PaleontologySite[];
 
 const baseState: AppState = {
   era: "all",
@@ -21,7 +26,11 @@ const baseState: AppState = {
   query: "",
   sort: "plate",
   bookmarkedOnly: false,
+  spotlightKind: "dino",
   activeSpotlightId: "01",
+  activeSiteId: "01-jaisalmer-thaiat",
+  siteFilter: "all",
+  showSitesOnMap: true,
   openModalId: null,
   compareIds: [],
   examinedIds: [],
@@ -93,5 +102,27 @@ describe("map clustering and edge-aware tooltips", () => {
     expect(getTooltipEdgeClass(15, 40)).toContain("tip-right");
     expect(getTooltipEdgeClass(85, 40)).toContain("tip-left");
     expect(getTooltipEdgeClass(50, 10)).toContain("tip-bottom");
+  });
+});
+
+describe("paleontology sites filtering & deep linking", () => {
+  it("filters active vs historic sites and basins", () => {
+    expect(filterSites(sites, "active")).toHaveLength(5);
+    expect(filterSites(sites, "historic")).toHaveLength(6);
+    expect(filterSites(sites, "all", "Lameta / Narmada").length).toBeGreaterThan(2);
+  });
+
+  it("hydrates and serializes site spotlight URL parameter", () => {
+    const hydrated = hydrateStateFromSearch(
+      baseState,
+      "?site=02-balasinor-raiyoli",
+      dinosaurs,
+      sites
+    );
+    expect(hydrated.spotlightKind).toBe("site");
+    expect(hydrated.activeSiteId).toBe("02-balasinor-raiyoli");
+
+    const qs = serializeStateToQuery(hydrated, dinosaurs, sites);
+    expect(qs).toContain("site=02-balasinor-raiyoli");
   });
 });

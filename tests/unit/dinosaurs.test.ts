@@ -1,11 +1,13 @@
 import fs from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import type { Dinosaur } from "../../src/types.js";
+import type { Dinosaur, PaleontologySite } from "../../src/types.js";
 
 const rootDir = process.cwd();
 const jsonPath = path.join(rootDir, "public/data/dinosaurs.json");
+const sitesPath = path.join(rootDir, "public/data/expeditions.json");
 const dinosaurs = JSON.parse(fs.readFileSync(jsonPath, "utf8")) as Dinosaur[];
+const sites = JSON.parse(fs.readFileSync(sitesPath, "utf8")) as PaleontologySite[];
 
 describe("dinosaurs.json dataset integrity", () => {
   it("contains 30 species with unique IDs and slugs", () => {
@@ -60,5 +62,35 @@ describe("dinosaurs.json dataset integrity", () => {
     }
     expect(fs.existsSync(path.join(rootDir, "public/assets/india-map-watercolor.webp"))).toBe(true);
     expect(fs.existsSync(path.join(rootDir, "public/assets/creator-arman.webp"))).toBe(true);
+  });
+});
+
+describe("expeditions.json dataset integrity", () => {
+  it("contains 11 sites (5 active, 6 historic) with valid fields, linked dinos, and WebP photos", () => {
+    expect(sites).toHaveLength(11);
+    const activeCount = sites.filter((s) => s.status === "active").length;
+    const historicCount = sites.filter((s) => s.status === "historic").length;
+    expect(activeCount).toBe(5);
+    expect(historicCount).toBe(6);
+
+    const dinoIds = new Set(dinosaurs.map((d) => d.id));
+    const siteIds = new Set<string>();
+
+    for (const site of sites) {
+      expect(siteIds.has(site.id)).toBe(false);
+      siteIds.add(site.id);
+      expect(site.name.trim().length).toBeGreaterThan(0);
+      expect(site.formation.trim().length).toBeGreaterThan(0);
+      expect(site.mapPos.x).toBeGreaterThanOrEqual(0);
+      expect(site.mapPos.x).toBeLessThanOrEqual(100);
+      expect(site.mapPos.y).toBeGreaterThanOrEqual(0);
+      expect(site.mapPos.y).toBeLessThanOrEqual(100);
+      expect(site.linkedDinoIds.length).toBeGreaterThan(0);
+      for (const linkedId of site.linkedDinoIds) {
+        expect(dinoIds.has(linkedId)).toBe(true);
+      }
+      expect(fs.existsSync(path.join(rootDir, "public", site.thumbImage))).toBe(true);
+      expect(fs.existsSync(path.join(rootDir, "public", site.image))).toBe(true);
+    }
   });
 });

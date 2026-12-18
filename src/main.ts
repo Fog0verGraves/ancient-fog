@@ -1,8 +1,9 @@
 import "./style.css";
-import type { Dinosaur } from "./types.js";
+import type { Dinosaur, PaleontologySite } from "./types.js";
 import { StateStore } from "./js/state.js";
 import { initTrail } from "./js/trail.js";
 import { initMap } from "./js/map.js";
+import { initSitesSection } from "./js/sites.js";
 import { initArchive } from "./js/archive.js";
 import { initModal } from "./js/modal.js";
 import {
@@ -24,6 +25,15 @@ async function loadDinosaurs(): Promise<Dinosaur[]> {
     throw new Error("Dinosaur archive payload is empty");
   }
   return data;
+}
+
+async function loadExpeditions(): Promise<PaleontologySite[]> {
+  const response = await fetch("data/expeditions.json", { cache: "no-cache" });
+  if (!response.ok) {
+    return [];
+  }
+  const data = (await response.json()) as PaleontologySite[];
+  return Array.isArray(data) ? data : [];
 }
 
 function setupMobileNav(): void {
@@ -61,14 +71,15 @@ async function bootstrap(): Promise<void> {
     errorBanner?.classList.add("hidden");
 
     try {
-      const dinosaurs = await loadDinosaurs();
-      const store = new StateStore(dinosaurs, prefersReducedMotion);
+      const [dinosaurs, sites] = await Promise.all([loadDinosaurs(), loadExpeditions()]);
+      const store = new StateStore(dinosaurs, prefersReducedMotion, sites);
 
       initTrail(store);
       initAmbientAudio(store);
       initMap(store, {
         onDownloadCard: (dino, btn) => downloadDinoCard(dino, store.getState().posterLayout, btn),
       });
+      initSitesSection(store);
       initArchive(store, {
         onDownloadCard: (dino, btn) => downloadDinoCard(dino, store.getState().posterLayout, btn),
       });

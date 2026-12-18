@@ -1,4 +1,13 @@
-import type { AppState, DietFilter, Dinosaur, EraFilter, PosterLayout, SortKey } from "../types.js";
+import type {
+  AppState,
+  DietFilter,
+  Dinosaur,
+  EraFilter,
+  PaleontologySite,
+  PosterLayout,
+  SiteFilter,
+  SortKey,
+} from "../types.js";
 
 const PASSPORT_STORAGE_KEY = "ancient_fog_passport_v1";
 
@@ -7,7 +16,11 @@ interface StoredPassport {
   bookmarkedIds: string[];
 }
 
-export function createInitialState(dinosaurs: Dinosaur[], reducedMotion = false): AppState {
+export function createInitialState(
+  dinosaurs: Dinosaur[],
+  reducedMotion = false,
+  sites: PaleontologySite[] = []
+): AppState {
   const passport = loadPassport();
   const validIds = new Set(dinosaurs.map((d) => d.id));
 
@@ -19,7 +32,11 @@ export function createInitialState(dinosaurs: Dinosaur[], reducedMotion = false)
     query: "",
     sort: "plate",
     bookmarkedOnly: false,
+    spotlightKind: "dino",
     activeSpotlightId: dinosaurs[0]?.id ?? "01",
+    activeSiteId: sites[0]?.id ?? "01-jaisalmer-thaiat",
+    siteFilter: "all",
+    showSitesOnMap: true,
     openModalId: null,
     compareIds: [],
     examinedIds: passport.examinedIds.filter((id) => validIds.has(id)),
@@ -29,7 +46,7 @@ export function createInitialState(dinosaurs: Dinosaur[], reducedMotion = false)
     posterLayout: "classic",
   };
 
-  return hydrateStateFromSearch(initial, window.location.search, dinosaurs);
+  return hydrateStateFromSearch(initial, window.location.search, dinosaurs, sites);
 }
 
 export function loadPassport(): StoredPassport {
@@ -67,7 +84,8 @@ export function savePassport(state: Pick<AppState, "examinedIds" | "bookmarkedId
 export function hydrateStateFromSearch(
   base: AppState,
   search: string,
-  dinosaurs: Dinosaur[]
+  dinosaurs: Dinosaur[],
+  sites: PaleontologySite[] = []
 ): AppState {
   const params = new URLSearchParams(search);
   const next: AppState = { ...base };
@@ -119,20 +137,33 @@ export function hydrateStateFromSearch(
   }
 
   const plateParam = params.get("plate");
+  const siteParam = params.get("site");
   if (plateParam) {
     const match = dinosaurs.find((d) => d.slug === plateParam || d.id === plateParam);
     if (match) {
       next.openModalId = match.id;
       next.activeSpotlightId = match.id;
+      next.spotlightKind = "dino";
     }
   } else {
     next.openModalId = null;
+    if (siteParam && sites.length > 0) {
+      const siteMatch = sites.find((s) => s.slug === siteParam || s.id === siteParam);
+      if (siteMatch) {
+        next.activeSiteId = siteMatch.id;
+        next.spotlightKind = "site";
+      }
+    }
   }
 
   return next;
 }
 
-export function serializeStateToQuery(state: AppState, dinosaurs: Dinosaur[]): string {
+export function serializeStateToQuery(
+  state: AppState,
+  dinosaurs: Dinosaur[],
+  sites: PaleontologySite[] = []
+): string {
   const params = new URLSearchParams();
   if (state.era !== "all") params.set("era", state.era);
   if (state.diet !== "all") params.set("diet", state.diet);
@@ -145,14 +176,22 @@ export function serializeStateToQuery(state: AppState, dinosaurs: Dinosaur[]): s
   if (state.openModalId) {
     const match = dinosaurs.find((d) => d.id === state.openModalId);
     if (match) params.set("plate", match.slug);
+  } else if (state.spotlightKind === "site" && state.activeSiteId) {
+    const siteMatch = sites.find((s) => s.id === state.activeSiteId);
+    if (siteMatch) params.set("site", siteMatch.slug);
   }
 
   const qs = params.toString();
   return qs ? `?${qs}` : "";
 }
 
-export function syncUrlWithState(state: AppState, dinosaurs: Dinosaur[], push = false): void {
-  const qs = serializeStateToQuery(state, dinosaurs);
+export function syncUrlWithState(
+  state: AppState,
+  dinosaurs: Dinosaur[],
+  push = false,
+  sites: PaleontologySite[] = []
+): void {
+  const qs = serializeStateToQuery(state, dinosaurs, sites);
   const nextUrl = `${window.location.pathname}${qs}${window.location.hash}`;
   if (push) {
     history.pushState(null, "", nextUrl);
@@ -220,11 +259,13 @@ export function filterAndSortDinosaurs(
 export class StateStore {
   private state: AppState;
   private dinosaurs: Dinosaur[];
+  private sites: PaleontologySite[];
   private listeners = new Set<(state: AppState) => void>();
 
-  constructor(dinosaurs: Dinosaur[], reducedMotion = false) {
+  constructor(dinosaurs: Dinosaur[], reducedMotion = false, sites: PaleontologySite[] = []) {
     this.dinosaurs = dinosaurs;
-    this.state = createInitialState(dinosaurs, reducedMotion);
+    this.sites = sites;
+    this.state = createInitialState(dinosaurs, reducedMotion, sites);
   }
 
   getState(): AppState {
@@ -235,6 +276,10 @@ export class StateStore {
     return this.dinosaurs;
   }
 
+  getSites(): PaleontologySite[] {
+    return this.sites;
+  }
+
   subscribe(listener: (state: AppState) => void): () => void {
     this.listeners.add(listener);
     return () => this.listeners.delete(listener);
@@ -242,7 +287,7 @@ export class StateStore {
 
   private emit(syncUrl = false, pushHistory = false): void {
     if (syncUrl) {
-      syncUrlWithState(this.state, this.dinosaurs, pushHistory);
+      syncUrlWithState(this.state, this.dinosaurs, pushHistory, this.sites);
     }
     for (const listener of this.listeners) {
       listener(this.state);
@@ -299,9 +344,47 @@ export class StateStore {
   }
 
   setSpotlight(id: string): void {
-    if (this.state.activeSpotlightId === id) return;
-    this.state = { ...this.state, activeSpotlightId: id };
+    if (this.state.spotlightKind === "dino" && this.state.activeSpotlightId === id) return;
+    this.state = {
+      ...this.state,
+      spotlightKind: "dino",
+      activeSpotlightId: id,
+    };
+    this.emit(true);
+  }
+
+  setSiteSpotlight(siteId: string): void {
+    if (this.state.spotlightKind === "site" && this.state.activeSiteId === siteId) return;
+    this.state = {
+      ...this.state,
+      spotlightKind: "site",
+      activeSiteId: siteId,
+      showSitesOnMap: true,
+    };
+    this.emit(true);
+  }
+
+  setSpotlightKind(spotlightKind: "dino" | "site"): void {
+    if (this.state.spotlightKind === spotlightKind) return;
+    this.state = { ...this.state, spotlightKind };
+    this.emit(true);
+  }
+
+  setSiteFilter(siteFilter: SiteFilter): void {
+    if (this.state.siteFilter === siteFilter) return;
+    this.state = { ...this.state, siteFilter };
     this.emit(false);
+  }
+
+  setShowSitesOnMap(showSitesOnMap: boolean): void {
+    if (this.state.showSitesOnMap === showSitesOnMap) return;
+    this.state = {
+      ...this.state,
+      showSitesOnMap,
+      spotlightKind:
+        !showSitesOnMap && this.state.spotlightKind === "site" ? "dino" : this.state.spotlightKind,
+    };
+    this.emit(true);
   }
 
   openModal(id: string, pushHistory = true): void {
@@ -311,6 +394,7 @@ export class StateStore {
     this.state = {
       ...this.state,
       openModalId: id,
+      spotlightKind: "dino",
       activeSpotlightId: id,
       examinedIds: examined,
     };
@@ -386,7 +470,12 @@ export class StateStore {
   }
 
   hydrateFromPopstate(): void {
-    this.state = hydrateStateFromSearch(this.state, window.location.search, this.dinosaurs);
+    this.state = hydrateStateFromSearch(
+      this.state,
+      window.location.search,
+      this.dinosaurs,
+      this.sites
+    );
     this.emit(false);
   }
 }

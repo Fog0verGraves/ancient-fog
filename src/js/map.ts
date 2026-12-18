@@ -1,5 +1,7 @@
-import type { Dinosaur, EraFilter } from "../types.js";
+import type { Dinosaur, EraFilter, PaleontologySite } from "../types.js";
 import { filterAndSortDinosaurs, type StateStore } from "./state.js";
+
+const PICKAXE_SVG = `<svg class="pickaxe-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" fill="currentColor"/></svg>`;
 
 export interface MapCluster {
   x: number;
@@ -94,29 +96,50 @@ export function initMap(store: StateStore, callbacks: MapCallbacks): void {
 
   const clusterPopover = document.getElementById("clusterPopover");
   const eraPills = document.querySelectorAll<HTMLButtonElement>(".era-pill");
-  const basinChips = document.querySelectorAll<HTMLButtonElement>(".basin-chip");
+  const basinChips = document.querySelectorAll<HTMLButtonElement>(".basin-chip[data-basin]");
 
   const timelineRange = document.getElementById("timelineRange") as HTMLInputElement | null;
   const timelineEraTitle = document.getElementById("timelineEraTitle");
   const timelineMaBadge = document.getElementById("timelineMaBadge");
   const timelineSummary = document.getElementById("timelineSummary");
 
+  const spotSpotlightCard = document.getElementById("mapSpotlightCard");
+  const spotFrame = document.getElementById("spotFrame");
   const spotImg = document.getElementById("spotImg") as HTMLImageElement | null;
+  const spotPhotoCredit = document.getElementById("spotPhotoCredit");
   const spotPlate = document.getElementById("spotPlate");
   const spotEraBadge = document.getElementById("spotEraBadge");
   const spotName = document.getElementById("spotName");
   const spotGroup = document.getElementById("spotGroup");
+  const spotStat1Label = document.getElementById("spotStat1Label");
+  const spotStat2Label = document.getElementById("spotStat2Label");
+  const spotStat3Label = document.getElementById("spotStat3Label");
+  const spotStat4Label = document.getElementById("spotStat4Label");
   const spotRegion = document.getElementById("spotRegion");
   const spotFormation = document.getElementById("spotFormation");
   const spotLength = document.getElementById("spotLength");
   const spotDiet = document.getElementById("spotDiet");
   const spotSummary = document.getElementById("spotSummary");
+  const spotLinkedWrap = document.getElementById("spotLinkedWrap");
+  const spotLinkedList = document.getElementById("spotLinkedList");
+  const spotDinoActions = document.getElementById("spotDinoActions");
+  const spotSiteActions = document.getElementById("spotSiteActions");
   const spotOpenBookBtn = document.getElementById("spotOpenBookBtn");
   const spotDownloadBtn = document.getElementById("spotDownloadBtn") as HTMLButtonElement | null;
   const spotCompareBtn = document.getElementById("spotCompareBtn") as HTMLButtonElement | null;
   const spotCopyLinkBtn = document.getElementById("spotCopyLinkBtn") as HTMLButtonElement | null;
+  const spotViewFoundDinosBtn = document.getElementById("spotViewFoundDinosBtn");
+  const spotLocatePickaxeBtn = document.getElementById("spotLocatePickaxeBtn");
+  const spotCopySiteLinkBtn = document.getElementById(
+    "spotCopySiteLinkBtn"
+  ) as HTMLButtonElement | null;
+  const spotBackToDinoBtn = document.getElementById("spotBackToDinoBtn");
+  const toggleSitesMapBtn = document.getElementById(
+    "toggleSitesMapBtn"
+  ) as HTMLButtonElement | null;
 
   const dinoById = new Map(store.getDinosaurs().map((d) => [d.id, d]));
+  const siteById = new Map<string, PaleontologySite>(store.getSites().map((s) => [s.id, s]));
 
   function closeClusterPopover(): void {
     if (!clusterPopover) return;
@@ -194,7 +217,9 @@ export function initMap(store: StateStore, callbacks: MapCallbacks): void {
         pin.type = "button";
         pin.className = "map-pin";
         pin.dataset.era = dino.eraKey;
-        if (state.activeSpotlightId === dino.id) pin.classList.add("active");
+        if (state.spotlightKind === "dino" && state.activeSpotlightId === dino.id) {
+          pin.classList.add("active");
+        }
         pin.style.left = `${dino.mapPos.x}%`;
         pin.style.top = `${dino.mapPos.y}%`;
         pin.setAttribute("aria-label", `${dino.name} — ${dino.region}`);
@@ -219,7 +244,7 @@ export function initMap(store: StateStore, callbacks: MapCallbacks): void {
         clusterBtn.type = "button";
         clusterBtn.className = "map-pin map-cluster";
         const containsActive = cluster.items.some((d) => d.id === state.activeSpotlightId);
-        if (containsActive) clusterBtn.classList.add("active");
+        if (containsActive && state.spotlightKind === "dino") clusterBtn.classList.add("active");
 
         // Color cluster by dominant era or mixed
         const eras = new Set(cluster.items.map((d) => d.eraKey));
@@ -247,21 +272,123 @@ export function initMap(store: StateStore, callbacks: MapCallbacks): void {
         mapPinsLayer.appendChild(clusterBtn);
       }
     });
+
+    if (state.showSitesOnMap) {
+      const visibleSites = store
+        .getSites()
+        .filter((s) => state.basin === "all" || s.basin === state.basin);
+
+      visibleSites.forEach((site) => {
+        const siteBtn = document.createElement("button");
+        siteBtn.type = "button";
+        siteBtn.className = `map-site-pin ${site.status === "active" ? "is-active" : "is-historic"}`;
+        if (state.spotlightKind === "site" && state.activeSiteId === site.id) {
+          siteBtn.classList.add("is-selected");
+        }
+        siteBtn.dataset.siteId = site.id;
+        siteBtn.style.left = `${site.mapPos.x}%`;
+        siteBtn.style.top = `${site.mapPos.y}%`;
+        siteBtn.setAttribute("aria-label", `${site.name} (${site.statusLabel})`);
+        siteBtn.innerHTML = PICKAXE_SVG;
+
+        const tooltip = document.createElement("span");
+        tooltip.className =
+          `pin-tooltip ${getTooltipEdgeClass(site.mapPos.x, site.mapPos.y)}`.trim();
+        tooltip.textContent = `${site.status === "active" ? "Active Dig" : "Historic"} · ${site.shortName}`;
+        siteBtn.appendChild(tooltip);
+
+        siteBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          closeClusterPopover();
+          store.setSiteSpotlight(site.id);
+        });
+
+        mapPinsLayer.appendChild(siteBtn);
+      });
+    }
   }
 
   function renderSpotlight(): void {
     const state = store.getState();
+
+    if (state.spotlightKind === "site") {
+      const site = siteById.get(state.activeSiteId) ?? store.getSites()[0];
+      if (site) {
+        spotSpotlightCard?.classList.add("is-site-mode");
+        spotFrame?.classList.add("is-site");
+        if (spotImg) {
+          spotImg.src = site.image;
+          spotImg.alt = `${site.name} in ${site.state}`;
+        }
+        if (spotPhotoCredit) {
+          spotPhotoCredit.textContent = site.photoCredit;
+          spotPhotoCredit.classList.remove("hidden");
+        }
+        if (spotPlate) {
+          spotPlate.textContent = site.status === "active" ? "Active Dig" : "Historic Ground";
+          spotPlate.className = `pill-badge ${site.status === "active" ? "pill-active-dig" : "pill-historic-dig"}`;
+        }
+        if (spotEraBadge) spotEraBadge.textContent = site.age;
+        if (spotName) spotName.textContent = site.name;
+        if (spotGroup) spotGroup.textContent = `${site.statusLabel} · ${site.state}`;
+        if (spotStat1Label) spotStat1Label.textContent = "Basin & State";
+        if (spotStat2Label) spotStat2Label.textContent = "Formation";
+        if (spotStat3Label) spotStat3Label.textContent = "Institutions";
+        if (spotStat4Label) spotStat4Label.textContent = "Visitor Access";
+        if (spotRegion) spotRegion.textContent = `${site.state} (${site.basin})`;
+        if (spotFormation) spotFormation.textContent = site.formation;
+        if (spotLength) spotLength.textContent = site.leadInstitutions;
+        if (spotDiet) spotDiet.textContent = site.visitInfo;
+        if (spotSummary) spotSummary.textContent = `${site.summary} ${site.findings}`;
+
+        if (spotLinkedList && spotLinkedWrap) {
+          spotLinkedList.innerHTML = "";
+          site.linkedDinoIds.forEach((dinoId) => {
+            const linkedDino = dinoById.get(dinoId);
+            if (!linkedDino) return;
+            const chip = document.createElement("button");
+            chip.type = "button";
+            chip.className = "spotlight-species-chip";
+            chip.textContent = linkedDino.name;
+            chip.addEventListener("click", () => {
+              store.setSpotlight(linkedDino.id);
+            });
+            spotLinkedList.appendChild(chip);
+          });
+          spotLinkedWrap.classList.toggle("hidden", site.linkedDinoIds.length === 0);
+        }
+
+        spotDinoActions?.classList.add("hidden");
+        spotSiteActions?.classList.remove("hidden");
+        return;
+      }
+    }
+
     const dino = dinoById.get(state.activeSpotlightId) ?? store.getDinosaurs()[0];
     if (!dino) return;
+
+    spotSpotlightCard?.classList.remove("is-site-mode");
+    spotFrame?.classList.remove("is-site");
+    spotPhotoCredit?.classList.add("hidden");
+    spotLinkedWrap?.classList.add("hidden");
+    spotDinoActions?.classList.remove("hidden");
+    spotSiteActions?.classList.add("hidden");
 
     if (spotImg) {
       spotImg.src = dino.thumbImage;
       spotImg.alt = `${dino.name} watercolor plate`;
     }
-    if (spotPlate) spotPlate.textContent = `Plate ${dino.id}`;
+    if (spotPlate) {
+      spotPlate.className = "pill-badge";
+      spotPlate.textContent = `Plate ${dino.id}`;
+    }
     if (spotEraBadge) spotEraBadge.textContent = dino.era;
     if (spotName) spotName.textContent = dino.name;
     if (spotGroup) spotGroup.textContent = dino.group;
+    if (spotStat1Label) spotStat1Label.textContent = "Region";
+    if (spotStat2Label) spotStat2Label.textContent = "Formation";
+    if (spotStat3Label) spotStat3Label.textContent = "Length";
+    if (spotStat4Label) spotStat4Label.textContent = "Diet";
     if (spotRegion) spotRegion.textContent = dino.region;
     if (spotFormation) spotFormation.textContent = dino.formation;
     if (spotLength) spotLength.textContent = dino.length;
@@ -281,8 +408,17 @@ export function initMap(store: StateStore, callbacks: MapCallbacks): void {
       pill.classList.toggle("active", pill.dataset.era === state.era);
     });
     basinChips.forEach((chip) => {
+      if (chip.id === "toggleSitesMapBtn") return;
       chip.classList.toggle("active", chip.dataset.basin === state.basin);
     });
+
+    if (toggleSitesMapBtn) {
+      toggleSitesMapBtn.classList.toggle("active", state.showSitesOnMap);
+      toggleSitesMapBtn.setAttribute("aria-pressed", String(state.showSitesOnMap));
+      toggleSitesMapBtn.textContent = state.showSitesOnMap
+        ? "Dig Pickaxes: On"
+        : "Dig Pickaxes: Off";
+    }
 
     const info = ERA_TIMELINE_INFO[state.era];
     if (timelineEraTitle) timelineEraTitle.textContent = info.title;
@@ -355,6 +491,7 @@ export function initMap(store: StateStore, callbacks: MapCallbacks): void {
     const dino = dinoById.get(store.getState().activeSpotlightId);
     if (!dino || !spotCopyLinkBtn) return;
     const url = new URL(window.location.href);
+    url.searchParams.delete("site");
     url.searchParams.set("plate", dino.slug);
     try {
       await navigator.clipboard.writeText(url.toString());
@@ -362,6 +499,54 @@ export function initMap(store: StateStore, callbacks: MapCallbacks): void {
       spotCopyLinkBtn.textContent = "Copied!";
       setTimeout(() => {
         spotCopyLinkBtn.textContent = prev || "Copy Link";
+      }, 1400);
+    } catch {
+      // Fallback if clipboard permission denied
+    }
+  });
+
+  toggleSitesMapBtn?.addEventListener("click", () => {
+    closeClusterPopover();
+    store.setShowSitesOnMap(!store.getState().showSitesOnMap);
+  });
+
+  spotBackToDinoBtn?.addEventListener("click", () => {
+    store.setSpotlightKind("dino");
+  });
+
+  spotLocatePickaxeBtn?.addEventListener("click", () => {
+    const activeSiteId = store.getState().activeSiteId;
+    if (!store.getState().showSitesOnMap) store.setShowSitesOnMap(true);
+    const pin = mapPinsLayer.querySelector<HTMLButtonElement>(
+      `.map-site-pin[data-site-id="${activeSiteId}"]`
+    );
+    if (pin) {
+      pin.focus();
+      pin.classList.remove("is-pinged");
+      void pin.offsetWidth;
+      pin.classList.add("is-pinged");
+    }
+  });
+
+  spotViewFoundDinosBtn?.addEventListener("click", () => {
+    const site = siteById.get(store.getState().activeSiteId);
+    if (!site) return;
+    store.setBasin(site.basin);
+    document.getElementById("archive")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+
+  spotCopySiteLinkBtn?.addEventListener("click", async () => {
+    const site = siteById.get(store.getState().activeSiteId);
+    if (!site || !spotCopySiteLinkBtn) return;
+    const url = new URL(window.location.href);
+    url.searchParams.delete("plate");
+    url.searchParams.set("site", site.slug);
+    try {
+      await navigator.clipboard.writeText(url.toString());
+      const prev = spotCopySiteLinkBtn.textContent;
+      spotCopySiteLinkBtn.textContent = "Copied!";
+      setTimeout(() => {
+        spotCopySiteLinkBtn.textContent = prev || "Copy Site Link";
       }, 1400);
     } catch {
       // Fallback if clipboard permission denied

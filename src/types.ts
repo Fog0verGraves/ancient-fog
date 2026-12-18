@@ -4,10 +4,35 @@ export type DietKey = "carnivore" | "herbivore" | "omnivore" | "debated";
 export type DietFilter = "all" | DietKey;
 export type SortKey = "plate" | "alpha" | "length-desc" | "length-asc" | "age-desc" | "age-asc";
 export type PosterLayout = "classic" | "widescreen";
+export type SiteStatus = "active" | "historic";
+export type SiteFilter = "all" | SiteStatus;
+export type SpotlightKind = "dino" | "site";
 
 export interface MapPosition {
   x: number;
   y: number;
+}
+
+export interface PaleontologySite {
+  id: string;
+  slug: string;
+  name: string;
+  shortName: string;
+  state: string;
+  basin: string;
+  formation: string;
+  age: string;
+  status: SiteStatus;
+  statusLabel: string;
+  leadInstitutions: string;
+  findings: string;
+  visitInfo: string;
+  photoCredit: string;
+  mapPos: MapPosition;
+  thumbImage: string;
+  image: string;
+  linkedDinoIds: string[];
+  summary: string;
 }
 
 export interface Dinosaur {
@@ -48,7 +73,11 @@ export interface AppState {
   query: string;
   sort: SortKey;
   bookmarkedOnly: boolean;
+  spotlightKind: SpotlightKind;
   activeSpotlightId: string;
+  activeSiteId: string;
+  siteFilter: SiteFilter;
+  showSitesOnMap: boolean;
   openModalId: string | null;
   compareIds: string[];
   examinedIds: string[];

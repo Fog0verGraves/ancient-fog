@@ -61,6 +61,7 @@
 
       <nav id="primaryNavLinks" class="nav-links" aria-label="Primary">
         <a href="#indiaMapSection">India Map</a>
+        <a href="#sitesSection">Dig Sites</a>
         <a href="#archive">Field Plates</a>
         <a href="#quizSection">Field Quiz</a>
         <a href="#creator">Creator</a>
@@ -152,16 +153,42 @@
 
         <!-- Map Legend & Basin Quick-Jumps -->
         <div class="map-toolbar">
-          <div class="map-legend" aria-label="Map era color legend">
+          <div class="map-legend" aria-label="Map era and dig-site legend">
             <span class="legend-item"><i class="legend-dot era-triassic"></i>Late Triassic</span>
             <span class="legend-item"><i class="legend-dot era-jurassic"></i>Jurassic</span>
             <span class="legend-item"
               ><i class="legend-dot era-cretaceous"></i>Late Cretaceous</span
             >
             <span class="legend-item"><i class="legend-dot era-mixed"></i>Clustered Site</span>
+            <span class="legend-item legend-pick-item">
+              <svg class="legend-pick is-active" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"
+                  fill="currentColor"
+                />
+              </svg>
+              Active Dig
+            </span>
+            <span class="legend-item legend-pick-item">
+              <svg class="legend-pick is-historic" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"
+                  fill="currentColor"
+                />
+              </svg>
+              Historic Site
+            </span>
           </div>
 
           <div class="basin-chips" role="group" aria-label="Highlight major Indian fossil basins">
+            <button
+              id="toggleSitesMapBtn"
+              class="basin-chip site-toggle-chip active"
+              type="button"
+              aria-pressed="true"
+            >
+              Dig Pickaxes: On
+            </button>
             <button class="basin-chip active" data-basin="all" type="button">All Basins</button>
             <button class="basin-chip" data-basin="Lameta / Narmada" type="button">
               Lameta / Narmada
@@ -198,15 +225,17 @@
               ></div>
             </div>
             <p class="map-caption">
-              Click any pin or numbered cluster on the map to inspect species found at that site.
+              Click any pin, cluster, or pickaxe on the map to inspect the species or paleontology
+              site at that location.
             </p>
           </div>
 
-          <!-- Adjacent Spotlight Panel -->
-          <aside class="map-spotlight" aria-live="polite">
-            <div class="spotlight-image-wrap">
+          <!-- Adjacent Spotlight Panel (Dinosaur Plate <-> Paleontology Site Mode) -->
+          <aside id="mapSpotlightCard" class="map-spotlight" aria-live="polite">
+            <div id="spotFrame" class="spotlight-image-wrap">
               <img id="spotImg" src="" alt="" />
             </div>
+            <p id="spotPhotoCredit" class="spotlight-photo-credit hidden"></p>
 
             <div class="spotlight-body">
               <div class="spotlight-top-meta">
@@ -219,26 +248,31 @@
 
               <dl class="spotlight-stats">
                 <div>
-                  <dt>Region</dt>
+                  <dt id="spotStat1Label">Region</dt>
                   <dd id="spotRegion"></dd>
                 </div>
                 <div>
-                  <dt>Formation</dt>
+                  <dt id="spotStat2Label">Formation</dt>
                   <dd id="spotFormation"></dd>
                 </div>
                 <div>
-                  <dt>Length</dt>
+                  <dt id="spotStat3Label">Length</dt>
                   <dd id="spotLength"></dd>
                 </div>
                 <div>
-                  <dt>Diet</dt>
+                  <dt id="spotStat4Label">Diet</dt>
                   <dd id="spotDiet"></dd>
                 </div>
               </dl>
 
               <p id="spotSummary" class="spotlight-summary"></p>
 
-              <div class="spotlight-actions">
+              <div id="spotLinkedWrap" class="spotlight-linked hidden">
+                <p class="spotlight-linked-label">Specimens Recovered Here</p>
+                <div id="spotLinkedList" class="spotlight-linked-list"></div>
+              </div>
+
+              <div id="spotDinoActions" class="spotlight-actions">
                 <button id="spotOpenBookBtn" class="btn-soft" type="button">Open Field Book</button>
                 <button id="spotDownloadBtn" class="btn-outline" type="button">
                   Download Card
@@ -250,9 +284,72 @@
                   Copy Link
                 </button>
               </div>
+
+              <div id="spotSiteActions" class="spotlight-actions hidden">
+                <button id="spotViewFoundDinosBtn" class="btn-soft" type="button">
+                  View Found Dinos
+                </button>
+                <button id="spotLocatePickaxeBtn" class="btn-outline btn-sm" type="button">
+                  Locate Pickaxe
+                </button>
+                <button id="spotCopySiteLinkBtn" class="btn-outline btn-sm" type="button">
+                  Copy Site Link
+                </button>
+                <button id="spotBackToDinoBtn" class="btn-outline btn-sm" type="button">
+                  &larr; Back to Dino
+                </button>
+              </div>
             </div>
           </aside>
         </div>
+      </section>
+
+      <!-- Paleontology Sites of India (Row 2) -->
+      <section id="sitesSection" class="sites-section">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">FIELD EXPEDITIONS &middot; ACTIVE &amp; HISTORIC</p>
+            <h2 class="section-title">Paleontology Sites of India</h2>
+          </div>
+
+          <div class="site-filter-pills" role="group" aria-label="Filter paleontology sites">
+            <button class="site-filter-pill active" data-site-filter="all" type="button">
+              All (11)
+            </button>
+            <button class="site-filter-pill" data-site-filter="active" type="button">
+              Active (5)
+            </button>
+            <button class="site-filter-pill" data-site-filter="historic" type="button">
+              Historic (6)
+            </button>
+          </div>
+        </div>
+
+        <div class="sites-status-row">
+          <span id="sitesCount" class="section-note"
+            >Showing 11 Indian dig sites &amp; fossil parks</span
+          >
+          <div class="sites-scroll-controls">
+            <button
+              id="sitesPrevBtn"
+              class="btn-outline btn-sm"
+              type="button"
+              aria-label="Scroll sites left"
+            >
+              &larr;
+            </button>
+            <button
+              id="sitesNextBtn"
+              class="btn-outline btn-sm"
+              type="button"
+              aria-label="Scroll sites right"
+            >
+              &rarr;
+            </button>
+          </div>
+        </div>
+
+        <div id="sitesGrid" class="sites-row-track"></div>
       </section>
 
       <!-- Expanded Field Plates Archive with Unified Search, Filter, Sort & Passport -->

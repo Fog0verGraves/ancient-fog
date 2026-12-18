@@ -952,6 +952,10 @@ main.is-loading {
   padding-right: 36px;
 }
 
+input[type="search"]::-webkit-search-cancel-button {
+  appearance: none;
+}
+
 .search-wrap input:focus,
 .archive-controls select:focus {
   border-color: var(--terracotta);
@@ -1329,9 +1333,10 @@ main.is-loading {
 .creator-photo {
   display: block;
   width: 100%;
-  aspect-ratio: 1 / 1.08;
+  height: auto;
+  aspect-ratio: 1 / 1;
   object-fit: cover;
-  object-position: center 20%;
+  object-position: 65% center;
   border-radius: 10px;
 }
 
@@ -1641,13 +1646,14 @@ main.is-loading {
   z-index: 2;
   width: 100%;
   max-width: 1040px;
-  max-height: 92vh;
+  max-height: 90vh;
   background: var(--bg-card);
   border: 1px solid var(--border);
   border-radius: 20px;
   box-shadow: 0 32px 80px rgba(20, 16, 12, 0.28);
   display: grid;
   grid-template-columns: 1.05fr 1fr;
+  grid-template-rows: minmax(0, 1fr);
   overflow: hidden;
 }
 
@@ -1672,13 +1678,14 @@ main.is-loading {
 }
 
 .book-image-pane {
+  min-height: 0;
   background: var(--bg-paper);
-  padding: 28px;
+  padding: 24px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 14px;
+  gap: 12px;
   border-right: 1px solid var(--border);
 }
 
@@ -1696,11 +1703,12 @@ main.is-loading {
 }
 
 .book-text-pane {
-  padding: 30px 28px;
+  min-height: 0;
+  padding: 24px 26px;
   overflow-y: auto;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 10px;
 }
 
 .book-header-meta {
@@ -1816,6 +1824,7 @@ main.is-loading {
 
   .book-sheet {
     grid-template-columns: 1fr;
+    grid-template-rows: auto;
     overflow-y: auto;
   }
 

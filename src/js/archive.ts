@@ -193,9 +193,9 @@ export function initArchive(store: StateStore, callbacks: ArchiveCallbacks): voi
     store.setQuery("");
   });
 
-  // `/` shortcut focuses search bar when not typing in inputs or modal open
+  // `/` shortcut focuses search bar without leaking "/" into the input
   document.addEventListener("keydown", (event) => {
-    if (event.key !== "/") return;
+    if (event.key !== "/" || event.ctrlKey || event.metaKey || event.altKey) return;
     const modal = document.getElementById("plateModal");
     if (modal && !modal.classList.contains("hidden")) return;
     const active = document.activeElement;
@@ -208,7 +208,10 @@ export function initArchive(store: StateStore, callbacks: ArchiveCallbacks): voi
     }
     if (searchInput) {
       event.preventDefault();
-      searchInput.focus();
+      event.stopPropagation();
+      requestAnimationFrame(() => {
+        searchInput.focus();
+      });
     }
   });
 

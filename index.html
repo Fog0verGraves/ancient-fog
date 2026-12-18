@@ -1,332 +1,593 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ancient Fog — Prehistoric India</title>
-  <meta
-    name="description"
-    content="Ancient Fog is a cozy, minimalist naturalist archive and interactive watercolor map of dinosaurs unearthed across prehistoric India."
-  />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
-    rel="stylesheet"
-  />
-  <link rel="stylesheet" href="style.css" />
-</head>
-<body>
-  <!-- Cozy drifting fog atmosphere -->
-  <div class="fog-backdrop" aria-hidden="true">
-    <div class="fog-layer fog-one"></div>
-    <div class="fog-layer fog-two"></div>
-  </div>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ancient Fog — Prehistoric India Watercolor Atlas</title>
+    <meta
+      name="description"
+      content="Ancient Fog is an interactive watercolor atlas, fossil map, size-comparison lab, and field journal of 30 dinosaurs unearthed across prehistoric India."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Ancient Fog — Prehistoric India Watercolor Atlas" />
+    <meta
+      property="og:description"
+      content="Explore 30 Indian dinosaur watercolor plates, interactive fossil basin clustering, scale comparisons, and downloadable field cards."
+    />
+    <meta property="og:url" content="https://fog0vergraves.github.io/ancient-fog/" />
+    <meta
+      property="og:image"
+      content="https://fog0vergraves.github.io/ancient-fog/assets/og-preview.jpg"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Ancient Fog — Prehistoric India Watercolor Atlas" />
+    <meta
+      name="twitter:description"
+      content="Interactive watercolor atlas and naturalist field journal of 30 dinosaurs from India."
+    />
+    <meta
+      name="twitter:image"
+      content="https://fog0vergraves.github.io/ancient-fog/assets/og-preview.jpg"
+    />
+    <meta name="theme-color" content="#f6f1e6" />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <!-- Cozy drifting fog atmosphere -->
+    <div class="fog-backdrop" aria-hidden="true">
+      <div class="fog-layer fog-one"></div>
+      <div class="fog-layer fog-two"></div>
+    </div>
 
-  <!-- Minimal top bar -->
-  <header class="top-nav">
-    <a href="#" class="brand">Ancient Fog</a>
+    <!-- Top Navigation -->
+    <header class="top-nav">
+      <a href="#" class="brand">Ancient Fog</a>
 
-    <nav class="nav-links" aria-label="Primary">
-      <a href="#indiaMapSection">India Map</a>
-      <a href="#archive">Field Plates</a>
-      <a href="#creator">About Me</a>
-      <button id="toggleTrailBtn" class="trail-toggle" type="button" aria-pressed="true">
-        Trail: On
+      <button
+        id="mobileMenuToggle"
+        class="mobile-menu-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="primaryNavLinks"
+      >
+        Menu
       </button>
-    </nav>
-  </header>
 
-  <main>
-    <!-- Minimalist Cozy Hero -->
-    <section id="heroZone" class="hero">
-      <div id="trailStage" class="trail-stage" aria-hidden="true"></div>
+      <nav id="primaryNavLinks" class="nav-links" aria-label="Primary">
+        <a href="#indiaMapSection">India Map</a>
+        <a href="#archive">Field Plates</a>
+        <a href="#quizSection">Field Quiz</a>
+        <a href="#creator">Creator</a>
+        <div class="nav-toggles">
+          <button id="toggleTrailBtn" class="trail-toggle" type="button" aria-pressed="true">
+            Trail: On
+          </button>
+          <button id="toggleAudioBtn" class="trail-toggle" type="button" aria-pressed="false">
+            Audio: Off
+          </button>
+        </div>
+      </nav>
+    </header>
 
-      <div class="hero-inner">
-        <p class="eyebrow">PREHISTORIC INDIA &middot; NATURALIST ARCHIVE</p>
-        <h1 class="hero-title">
-          Ancient <em>Fog</em>
-        </h1>
-        <p class="hero-subtitle">
-          A cozy watercolor atlas of thirty dinosaurs unearthed across the
-          valleys, deserts, and river basins of ancient India.
-        </p>
+    <!-- Loading & Error Banners -->
+    <div id="loadingSkeleton" class="status-banner" role="status" aria-live="polite">
+      <div class="skeleton-pill"></div>
+      <span>Unrolling watercolor atlas &amp; fossil records&hellip;</span>
+    </div>
 
-        <div class="hero-actions">
-          <div class="hero-btn-row">
-            <a href="#indiaMapSection" class="btn-soft">Explore the India Map</a>
-            <a href="#archive" class="btn-outline">Browse All 30 Plates</a>
+    <div id="errorBanner" class="status-banner status-error hidden" role="alert">
+      <span>Could not load the dinosaur archive. Check your connection and try again.</span>
+      <button id="retryLoadBtn" class="btn-outline btn-sm" type="button">Retry</button>
+    </div>
+
+    <main id="mainContent" class="is-loading">
+      <!-- Minimalist Cozy Hero -->
+      <section id="heroZone" class="hero">
+        <div id="trailStage" class="trail-stage" aria-hidden="true"></div>
+
+        <div class="hero-inner">
+          <p class="eyebrow">PREHISTORIC INDIA &middot; NATURALIST ARCHIVE</p>
+          <h1 class="hero-title">Ancient <em>Fog</em></h1>
+          <p class="hero-subtitle">
+            A cozy watercolor atlas of thirty dinosaurs unearthed across the valleys, deserts, and
+            river basins of ancient India.
+          </p>
+
+          <div class="hero-actions">
+            <div class="hero-btn-row">
+              <a href="#indiaMapSection" class="btn-soft">Explore the India Map</a>
+              <a href="#archive" class="btn-outline">Browse All 30 Plates</a>
+            </div>
+            <span class="cursor-hint" id="cursorHint">Move your cursor through the mist</span>
           </div>
-          <span class="cursor-hint" id="cursorHint">
-            Move your cursor through the mist
-          </span>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- Big Interactive Watercolor Map of India -->
-    <section id="indiaMapSection" class="map-section">
-      <div class="section-head">
-        <div>
-          <p class="eyebrow">CARTOGRAPHIC ATLAS &middot; FOSSIL ORIGINS</p>
-          <h2 class="section-title">Where India&rsquo;s Dinosaurs Roamed</h2>
+      <!-- Big Interactive Watercolor Map of India -->
+      <section id="indiaMapSection" class="map-section">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">CARTOGRAPHIC ATLAS &middot; FOSSIL ORIGINS</p>
+            <h2 class="section-title">Where India&rsquo;s Dinosaurs Roamed</h2>
+          </div>
+
+          <div class="era-filters" role="group" aria-label="Filter pins by geological era">
+            <button class="era-pill active" data-era="all" type="button">All (30)</button>
+            <button class="era-pill" data-era="triassic" type="button">Late Triassic (4)</button>
+            <button class="era-pill" data-era="jurassic" type="button">Jurassic (7)</button>
+            <button class="era-pill" data-era="cretaceous" type="button">
+              Late Cretaceous (19)
+            </button>
+          </div>
         </div>
 
-        <div class="era-filters" role="group" aria-label="Filter pins by geological era">
-          <button class="era-pill active" data-era="all" type="button">All (30)</button>
-          <button class="era-pill" data-era="triassic" type="button">Late Triassic (4)</button>
-          <button class="era-pill" data-era="jurassic" type="button">Jurassic (7)</button>
-          <button class="era-pill" data-era="cretaceous" type="button">Late Cretaceous (19)</button>
+        <!-- Geological Drift Timeline Scrubber -->
+        <div class="timeline-card">
+          <div class="timeline-head">
+            <div>
+              <span id="timelineMaBadge" class="pill-badge pill-sage">230 Ma &rarr; 66 Ma</span>
+              <h3 id="timelineEraTitle" class="timeline-title">India&rsquo;s Mesozoic Journey</h3>
+            </div>
+            <label class="timeline-slider-wrap" for="timelineRange">
+              <span>Era Timeline</span>
+              <input
+                id="timelineRange"
+                type="range"
+                min="0"
+                max="3"
+                step="1"
+                value="0"
+                aria-label="Scrub through geological eras from Triassic to Cretaceous"
+              />
+            </label>
+          </div>
+          <p id="timelineSummary" class="timeline-summary"></p>
         </div>
-      </div>
 
-      <div class="map-atlas-layout">
-        <!-- Large Watercolor India Map -->
-        <div class="india-map-frame">
-          <div id="indiaMapCanvas" class="india-map-canvas">
-            <img
-              src="assets/india-map-watercolor.jpg"
-              alt="Watercolor cartographic map of India showing dinosaur fossil regions"
-              class="india-map-img"
+        <!-- Map Legend & Basin Quick-Jumps -->
+        <div class="map-toolbar">
+          <div class="map-legend" aria-label="Map era color legend">
+            <span class="legend-item"><i class="legend-dot era-triassic"></i>Late Triassic</span>
+            <span class="legend-item"><i class="legend-dot era-jurassic"></i>Jurassic</span>
+            <span class="legend-item"
+              ><i class="legend-dot era-cretaceous"></i>Late Cretaceous</span
+            >
+            <span class="legend-item"><i class="legend-dot era-mixed"></i>Clustered Site</span>
+          </div>
+
+          <div class="basin-chips" role="group" aria-label="Highlight major Indian fossil basins">
+            <button class="basin-chip active" data-basin="all" type="button">All Basins</button>
+            <button class="basin-chip" data-basin="Lameta / Narmada" type="button">
+              Lameta / Narmada
+            </button>
+            <button class="basin-chip" data-basin="Pranhita-Godavari" type="button">
+              Pranhita&ndash;Godavari
+            </button>
+            <button class="basin-chip" data-basin="Jaisalmer / Kachchh" type="button">
+              Jaisalmer / Kutch
+            </button>
+            <button class="basin-chip" data-basin="Cauvery (Ariyalur)" type="button">
+              Cauvery (Ariyalur)
+            </button>
+          </div>
+        </div>
+
+        <div class="map-atlas-layout">
+          <!-- Large Watercolor India Map -->
+          <div class="india-map-frame">
+            <div id="indiaMapCanvas" class="india-map-canvas">
+              <img
+                src="assets/india-map-watercolor.webp"
+                alt="Watercolor cartographic map of India showing dinosaur fossil regions"
+                class="india-map-img"
+                width="900"
+                height="1200"
+              />
+              <div id="mapPinsLayer" class="map-pins-layer"></div>
+              <div
+                id="clusterPopover"
+                class="cluster-popover hidden"
+                role="dialog"
+                aria-label="Species at this fossil site"
+              ></div>
+            </div>
+            <p class="map-caption">
+              Click any pin or numbered cluster on the map to inspect species found at that site.
+            </p>
+          </div>
+
+          <!-- Adjacent Spotlight Panel -->
+          <aside class="map-spotlight" aria-live="polite">
+            <div class="spotlight-image-wrap">
+              <img id="spotImg" src="" alt="" />
+            </div>
+
+            <div class="spotlight-body">
+              <div class="spotlight-top-meta">
+                <span id="spotPlate" class="pill-badge"></span>
+                <span id="spotEraBadge" class="pill-badge pill-sage"></span>
+              </div>
+
+              <h3 id="spotName" class="spotlight-title"></h3>
+              <p id="spotGroup" class="spotlight-group"></p>
+
+              <dl class="spotlight-stats">
+                <div>
+                  <dt>Region</dt>
+                  <dd id="spotRegion"></dd>
+                </div>
+                <div>
+                  <dt>Formation</dt>
+                  <dd id="spotFormation"></dd>
+                </div>
+                <div>
+                  <dt>Length</dt>
+                  <dd id="spotLength"></dd>
+                </div>
+                <div>
+                  <dt>Diet</dt>
+                  <dd id="spotDiet"></dd>
+                </div>
+              </dl>
+
+              <p id="spotSummary" class="spotlight-summary"></p>
+
+              <div class="spotlight-actions">
+                <button id="spotOpenBookBtn" class="btn-soft" type="button">Open Field Book</button>
+                <button id="spotDownloadBtn" class="btn-outline" type="button">
+                  Download Card
+                </button>
+                <button id="spotCompareBtn" class="btn-outline btn-sm" type="button">
+                  + Compare
+                </button>
+                <button id="spotCopyLinkBtn" class="btn-outline btn-sm" type="button">
+                  Copy Link
+                </button>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- Expanded Field Plates Archive with Unified Search, Filter, Sort & Passport -->
+      <section id="archive" class="archive-section">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">COLLECTION I &middot; 30 WATERCOLOR PLATES</p>
+            <h2 class="section-title">Dinosaurs of India</h2>
+          </div>
+
+          <div class="passport-bar">
+            <span id="passportProgress" class="pill-badge pill-sage">Discovered: 0 / 30</span>
+            <button id="bookmarkedFilterBtn" class="era-pill" type="button" aria-pressed="false">
+              &starf; Saved (0)
+            </button>
+            <button id="resetPassportBtn" class="text-link-btn" type="button">
+              Reset Progress
+            </button>
+          </div>
+        </div>
+
+        <!-- Unified Search & Filter Controls -->
+        <div class="archive-controls">
+          <div class="search-wrap">
+            <input
+              id="archiveSearchInput"
+              type="search"
+              placeholder="Search species, state, formation, fossils… (press /)"
+              aria-label="Search dinosaur plates"
             />
-            <div id="mapPinsLayer" class="map-pins-layer"></div>
+            <button
+              id="archiveSearchClear"
+              class="search-clear-btn hidden"
+              type="button"
+              aria-label="Clear search"
+            >
+              &times;
+            </button>
           </div>
-          <p class="map-caption">
-            Click any pin on the watercolor map to inspect the species discovered there.
+
+          <select id="dietFilterSelect" aria-label="Filter by diet">
+            <option value="all">All Diets</option>
+            <option value="carnivore">Carnivores</option>
+            <option value="herbivore">Herbivores</option>
+            <option value="omnivore">Omnivores</option>
+            <option value="debated">Debated / Historical</option>
+          </select>
+
+          <select id="groupFilterSelect" aria-label="Filter by taxonomic group">
+            <option value="all">All Groups</option>
+          </select>
+
+          <select id="sortSelect" aria-label="Sort dinosaur plates">
+            <option value="plate">Sort: Plate # (01–30)</option>
+            <option value="alpha">Sort: Name (A–Z)</option>
+            <option value="length-desc">Sort: Largest First</option>
+            <option value="length-asc">Sort: Smallest First</option>
+            <option value="age-desc">Sort: Oldest First</option>
+            <option value="age-asc">Sort: Youngest First</option>
+          </select>
+        </div>
+
+        <div class="archive-status-row">
+          <span id="archiveCount" class="section-note">Showing 30 of 30 plates</span>
+          <span class="section-note">Click any species title to open its two-page journal.</span>
+        </div>
+
+        <div id="plateGrid" class="plate-grid"></div>
+      </section>
+
+      <!-- Dynamic Field Quiz & Passport Certificate -->
+      <section id="quizSection" class="quiz-section">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">EXPEDITION CHALLENGE &middot; NATURALIST PASSPORT</p>
+            <h2 class="section-title">Prehistoric India Field Quiz</h2>
+          </div>
+          <p class="section-note">
+            Test your knowledge across formations, regions, and eras—then mint your Passport PNG.
           </p>
         </div>
 
-        <!-- Adjacent Spotlight Panel -->
-        <aside class="map-spotlight" aria-live="polite">
-          <div class="spotlight-image-wrap">
-            <img id="spotImg" src="" alt="" />
-          </div>
+        <div id="quizContainer" class="quiz-card"></div>
+      </section>
 
-          <div class="spotlight-body">
-            <div class="spotlight-top-meta">
-              <span id="spotPlate" class="pill-badge"></span>
-              <span id="spotEraBadge" class="pill-badge pill-sage"></span>
-            </div>
-
-            <h3 id="spotName" class="spotlight-title"></h3>
-            <p id="spotGroup" class="spotlight-group"></p>
-
-            <dl class="spotlight-stats">
-              <div>
-                <dt>Region</dt>
-                <dd id="spotRegion"></dd>
-              </div>
-              <div>
-                <dt>Formation</dt>
-                <dd id="spotFormation"></dd>
-              </div>
-              <div>
-                <dt>Length</dt>
-                <dd id="spotLength"></dd>
-              </div>
-              <div>
-                <dt>Diet</dt>
-                <dd id="spotDiet"></dd>
-              </div>
-            </dl>
-
-            <p id="spotSummary" class="spotlight-summary"></p>
-
-            <div class="spotlight-actions">
-              <button id="spotOpenBookBtn" class="btn-soft" type="button">
-                Open Full Field Book
-              </button>
-              <button id="spotDownloadBtn" class="btn-outline" type="button">
-                Download Card
-              </button>
-            </div>
-          </div>
-        </aside>
-      </div>
-    </section>
-
-    <!-- Expanded Field Plates Archive -->
-    <section id="archive" class="archive-section">
-      <div class="section-head">
-        <div>
-          <p class="eyebrow">COLLECTION I &middot; 30 WATERCOLOR PLATES</p>
-          <h2 class="section-title">Dinosaurs of India</h2>
+      <!-- Cozy Journal Card -->
+      <section id="about" class="about-section">
+        <div class="about-card">
+          <p class="eyebrow">FIELD JOURNAL</p>
+          <h2 class="about-title">From the Thar Dunes to the Godavari Valley</h2>
+          <p class="about-copy">
+            Spanning over 160 million years—from nimble Triassic runners in Telangana and Jurassic
+            dicraeosaurids in Rajasthan to horned abelisaurids along Gujarat&rsquo;s Narmada
+            Valley—<strong>Ancient Fog</strong> gathers India&rsquo;s fossil heritage into a calm
+            watercolor atlas.
+          </p>
         </div>
-        <p class="section-note">Select any plate to open its full two-page field journal.</p>
+      </section>
+
+      <!-- About the Creator Section -->
+      <section id="creator" class="creator-section">
+        <div class="creator-card">
+          <div class="creator-photo-frame">
+            <img
+              src="assets/creator-arman.webp"
+              alt="Md Arman Alam, creator of Ancient Fog"
+              class="creator-photo"
+              loading="lazy"
+              width="360"
+              height="388"
+            />
+          </div>
+
+          <div class="creator-body">
+            <p class="eyebrow">ABOUT THE CREATOR</p>
+            <h2 class="creator-name">Md Arman Alam</h2>
+            <p class="creator-role">
+              B.Tech CSE Student &middot; Shri Phanishwar Nath Renu Engineering College (Bihar
+              Engineering University)
+            </p>
+
+            <p class="creator-bio">
+              Hi, I&rsquo;m Md Arman Alam, a 20-year-old B.Tech Computer Science and Engineering
+              student at Shri Phanishwar Nath Renu Engineering College, affiliated with Bihar
+              Engineering University. I&rsquo;m passionate about technology, programming, and web
+              development, with a growing interest in cybersecurity and software engineering.
+            </p>
+            <p class="creator-bio">
+              Beyond academics, I&rsquo;m interested in fitness, personal development, reading, and
+              exploring new technologies. I&rsquo;m a curious learner who enjoys understanding how
+              things work, solving problems, and turning ideas into reality—aiming to become a
+              skilled developer and build meaningful projects that make a difference.
+            </p>
+
+            <div class="connect-block" aria-label="Creator connection links">
+              <p class="connect-heading">CONNECT &amp; SOURCE CODE</p>
+              <div class="connect-links">
+                <a
+                  href="https://github.com/Fog0verGraves/ancient-fog"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="connect-link connect-primary"
+                >
+                  View Source on GitHub
+                </a>
+                <a
+                  href="https://github.com/Fog0verGraves"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="connect-link connect-active"
+                >
+                  GitHub &middot; Fog0verGraves
+                </a>
+                <a
+                  href="https://www.youtube.com/@theFogOverGraves"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="connect-link connect-active"
+                >
+                  YouTube &middot; @theFogOverGraves
+                </a>
+                <a href="mailto:mdarmanalam0302@gmail.com" class="connect-link connect-active">
+                  Email &middot; mdarmanalam0302@gmail.com
+                </a>
+                <span class="connect-link connect-soon" title="Link coming soon">
+                  LinkedIn &middot; Soon
+                </span>
+                <span class="connect-link connect-soon" title="Link coming soon">
+                  Instagram &middot; Soon
+                </span>
+                <span class="connect-link connect-soon" title="Link coming soon">
+                  Pinterest &middot; Soon
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>Ancient Fog &middot; Curated by Md Arman Alam</span>
+      <span>30 Illustrated Indian Dinosaurs</span>
+    </footer>
+
+    <!-- Sticky Size Comparison Tray -->
+    <div id="compareTray" class="compare-tray hidden" role="region" aria-label="Comparison queue">
+      <div id="compareChips" class="compare-chips"></div>
+      <div class="compare-tray-actions">
+        <button id="openCompareBtn" class="btn-soft btn-sm" type="button">Compare (0/3)</button>
+        <button id="clearCompareBtn" class="btn-outline btn-sm" type="button">Clear</button>
       </div>
+    </div>
 
-      <div id="plateGrid" class="plate-grid"></div>
-    </section>
-
-    <!-- Cozy Journal Footer Card -->
-    <section id="about" class="about-section">
-      <div class="about-card">
-        <p class="eyebrow">FIELD JOURNAL</p>
-        <h2 class="about-title">From the Thar Dunes to the Godavari Valley</h2>
-        <p class="about-copy">
-          Spanning over 160 million years—from nimble Triassic runners in Telangana
-          and Jurassic dicraeosaurids in Rajasthan to horned abelisaurids along Gujarat&rsquo;s
-          Narmada Valley—<strong>Ancient Fog</strong> gathers India&rsquo;s fossil heritage into a calm watercolor atlas.
+    <!-- Size Comparison Drawer -->
+    <div
+      id="compareDrawer"
+      class="plate-modal hidden"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="compareTitle"
+    >
+      <div id="compareBackdrop" class="modal-backdrop"></div>
+      <article class="compare-sheet">
+        <button
+          id="compareCloseBtn"
+          class="modal-close"
+          type="button"
+          aria-label="Close size comparison"
+        >
+          &times;
+        </button>
+        <p class="eyebrow">
+          SCALE COMPARISON &middot; VS. HUMAN (1.75 m) &amp; SCHOOL BUS (10.5 m)
         </p>
-      </div>
-    </section>
+        <h3 id="compareTitle" class="book-title">Prehistoric Scale Lab</h3>
+        <div id="compareStage" class="compare-stage"></div>
+      </article>
+    </div>
 
-    <!-- About the Creator Section -->
-    <section id="creator" class="creator-section">
-      <div class="creator-card">
-        <div class="creator-photo-frame">
-          <img
-            src="assets/creator-arman.jpg"
-            alt="Md Arman Alam, creator of Ancient Fog"
-            class="creator-photo"
-          />
+    <!-- Big Two-Page Book Modal -->
+    <div
+      id="plateModal"
+      class="plate-modal hidden"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modalTitle"
+      aria-live="polite"
+    >
+      <div class="modal-backdrop" id="modalBackdrop"></div>
+      <article class="book-sheet">
+        <button id="modalCloseBtn" class="modal-close" type="button" aria-label="Close field note">
+          &times;
+        </button>
+
+        <div class="book-image-pane">
+          <img id="modalImg" src="" alt="" />
+          <p id="modalCaptionBar" class="book-plate-caption"></p>
         </div>
 
-        <div class="creator-body">
-          <p class="eyebrow">ABOUT ME</p>
-          <h2 class="creator-name">Md Arman Alam</h2>
-          <p class="creator-role">
-            B.Tech CSE Student &middot; Shri Phanishwar Nath Renu Engineering College (Bihar Engineering University)
-          </p>
+        <div class="book-text-pane">
+          <div class="book-header-meta">
+            <span id="modalIndex" class="eyebrow"></span>
+            <span id="modalStatusTag" class="pill-badge pill-sage"></span>
+          </div>
 
-          <p class="creator-bio">
-            Hi, I&rsquo;m Md Arman Alam, a 20-year-old B.Tech Computer Science and Engineering student
-            at Shri Phanishwar Nath Renu Engineering College, affiliated with Bihar Engineering University.
-            I&rsquo;m passionate about technology, programming, and web development, with a growing
-            interest in cybersecurity and software engineering.
-          </p>
-          <p class="creator-bio">
-            Beyond academics, I&rsquo;m interested in fitness, personal development, reading, and exploring
-            new technologies. I&rsquo;m a curious learner who enjoys understanding how things work,
-            solving problems, and turning ideas into reality—aiming to become a skilled developer
-            and build meaningful projects that make a difference.
-          </p>
+          <h3 id="modalTitle" class="book-title"></h3>
+          <p id="modalGroup" class="book-group"></p>
 
-          <div class="connect-block" aria-label="Creator connection links">
-            <p class="connect-heading">CONNECT WITH ME</p>
-            <div class="connect-links">
-              <a
-                href="https://www.youtube.com/@theFogOverGraves"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="connect-link connect-active"
-              >
-                YouTube &middot; @theFogOverGraves
-              </a>
-              <a
-                href="https://github.com/Fog0verGraves"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="connect-link connect-active"
-              >
-                GitHub &middot; Fog0verGraves
-              </a>
-              <a
-                href="mailto:mdarmanalam0302@gmail.com"
-                class="connect-link connect-active"
-              >
-                Email &middot; mdarmanalam0302@gmail.com
-              </a>
-              <span class="connect-link connect-soon" title="Link coming soon">
-                Instagram &middot; Soon
-              </span>
-              <span class="connect-link connect-soon" title="Link coming soon">
-                LinkedIn &middot; Soon
-              </span>
-              <span class="connect-link connect-soon" title="Link coming soon">
-                Pinterest &middot; Soon
-              </span>
+          <div class="modal-quick-bar">
+            <button
+              id="modalBookmarkBtn"
+              class="btn-outline btn-sm"
+              type="button"
+              aria-pressed="false"
+            >
+              &star; Bookmark
+            </button>
+            <button id="modalCompareBtn" class="btn-outline btn-sm" type="button">+ Compare</button>
+            <button id="modalCopyLinkBtn" class="btn-outline btn-sm" type="button">
+              Copy Plate Link
+            </button>
+          </div>
+
+          <dl class="book-facts">
+            <div>
+              <dt>Geological Era</dt>
+              <dd id="modalEra"></dd>
+            </div>
+            <div>
+              <dt>Fossil Region</dt>
+              <dd id="modalRegion"></dd>
+            </div>
+            <div>
+              <dt>Formation</dt>
+              <dd id="modalFormation"></dd>
+            </div>
+            <div>
+              <dt>Diet</dt>
+              <dd id="modalDiet"></dd>
+            </div>
+            <div>
+              <dt>Est. Length</dt>
+              <dd id="modalLength"></dd>
+            </div>
+            <div>
+              <dt>Est. Weight</dt>
+              <dd id="modalWeight"></dd>
+            </div>
+            <div>
+              <dt>Named</dt>
+              <dd id="modalNamed"></dd>
+            </div>
+            <div>
+              <dt>Fossil Material</dt>
+              <dd id="modalFossils"></dd>
+            </div>
+          </dl>
+
+          <div class="book-prose">
+            <h4>Field Notes &amp; Anatomy</h4>
+            <p id="modalStory" class="book-story"></p>
+
+            <h4>Prehistoric Habitat</h4>
+            <p id="modalHabitat" class="book-story"></p>
+
+            <div class="discovery-callout">
+              <h4>Discovery &amp; Significance</h4>
+              <p id="modalDiscovery" class="book-story"></p>
             </div>
           </div>
-        </div>
-      </div>
-    </section>
-  </main>
 
-  <footer class="site-footer">
-    <span>Ancient Fog &middot; Curated by Md Arman Alam</span>
-    <span>30 Illustrated Indian Dinosaurs</span>
-  </footer>
-
-  <!-- Big Two-Page Book Modal -->
-  <div id="plateModal" class="plate-modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <div class="modal-backdrop" id="modalBackdrop"></div>
-    <article class="book-sheet">
-      <button id="modalCloseBtn" class="modal-close" type="button" aria-label="Close field note">
-        &times;
-      </button>
-
-      <div class="book-image-pane">
-        <img id="modalImg" src="" alt="" />
-        <p id="modalCaptionBar" class="book-plate-caption"></p>
-      </div>
-
-      <div class="book-text-pane">
-        <div class="book-header-meta">
-          <span id="modalIndex" class="eyebrow"></span>
-          <span id="modalStatusTag" class="pill-badge pill-sage"></span>
-        </div>
-
-        <h3 id="modalTitle" class="book-title"></h3>
-        <p id="modalGroup" class="book-group"></p>
-
-        <dl class="book-facts">
-          <div>
-            <dt>Geological Era</dt>
-            <dd id="modalEra"></dd>
+          <div class="modal-export-bar">
+            <select id="modalLayoutSelect" aria-label="Choose poster layout">
+              <option value="classic">Classic Field Card (1400&times;1740)</option>
+              <option value="widescreen">Widescreen Wallpaper (1920&times;1080)</option>
+            </select>
+            <button id="modalDownloadBtn" class="btn-soft btn-sm" type="button">
+              Download Card
+            </button>
+            <button id="modalCopyImgBtn" class="btn-outline btn-sm" type="button">
+              Copy Card Image
+            </button>
           </div>
-          <div>
-            <dt>Fossil Region</dt>
-            <dd id="modalRegion"></dd>
-          </div>
-          <div>
-            <dt>Formation</dt>
-            <dd id="modalFormation"></dd>
-          </div>
-          <div>
-            <dt>Diet</dt>
-            <dd id="modalDiet"></dd>
-          </div>
-          <div>
-            <dt>Est. Length</dt>
-            <dd id="modalLength"></dd>
-          </div>
-          <div>
-            <dt>Est. Weight</dt>
-            <dd id="modalWeight"></dd>
-          </div>
-          <div>
-            <dt>Named</dt>
-            <dd id="modalNamed"></dd>
-          </div>
-          <div>
-            <dt>Fossil Material</dt>
-            <dd id="modalFossils"></dd>
-          </div>
-        </dl>
 
-        <div class="book-prose">
-          <h4>Field Notes &amp; Anatomy</h4>
-          <p id="modalStory" class="book-story"></p>
-
-          <h4>Prehistoric Habitat</h4>
-          <p id="modalHabitat" class="book-story"></p>
-
-          <div class="discovery-callout">
-            <h4>Discovery &amp; Significance</h4>
-            <p id="modalDiscovery" class="book-story"></p>
+          <div class="book-pager">
+            <button id="modalPrevBtn" class="btn-outline btn-sm" type="button">
+              &larr; Previous
+            </button>
+            <button id="modalNextBtn" class="btn-outline btn-sm" type="button">Next &rarr;</button>
           </div>
         </div>
+      </article>
+    </div>
 
-        <div class="book-pager">
-          <button id="modalPrevBtn" class="btn-outline btn-sm" type="button">&larr; Previous</button>
-          <button id="modalDownloadBtn" class="btn-soft btn-sm" type="button">Download Card</button>
-          <button id="modalNextBtn" class="btn-outline btn-sm" type="button">Next &rarr;</button>
-        </div>
-      </div>
-    </article>
-  </div>
-
-  <script src="script.js"></script>
-</body>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
 </html>

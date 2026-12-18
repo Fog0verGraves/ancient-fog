@@ -37,6 +37,7 @@ export function createInitialState(
     activeSiteId: sites[0]?.id ?? "01-jaisalmer-thaiat",
     siteFilter: "all",
     showSitesOnMap: true,
+    clusterPins: true,
     openModalId: null,
     compareIds: [],
     examinedIds: passport.examinedIds.filter((id) => validIds.has(id)),
@@ -385,6 +386,12 @@ export class StateStore {
         !showSitesOnMap && this.state.spotlightKind === "site" ? "dino" : this.state.spotlightKind,
     };
     this.emit(true);
+  }
+
+  setClusterPins(clusterPins: boolean): void {
+    if (this.state.clusterPins === clusterPins) return;
+    this.state = { ...this.state, clusterPins };
+    this.emit(false);
   }
 
   openModal(id: string, pushHistory = true): void {

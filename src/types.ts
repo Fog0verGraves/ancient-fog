@@ -78,6 +78,7 @@ export interface AppState {
   activeSiteId: string;
   siteFilter: SiteFilter;
   showSitesOnMap: boolean;
+  clusterPins: boolean;
   openModalId: string | null;
   compareIds: string[];
   examinedIds: string[];

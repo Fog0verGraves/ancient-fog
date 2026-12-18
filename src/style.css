@@ -579,8 +579,8 @@ main.is-loading {
 }
 
 .legend-pick {
-  width: 14px;
-  height: 14px;
+  width: 16px;
+  height: 16px;
 }
 
 .legend-pick.is-active {
@@ -655,9 +655,11 @@ main.is-loading {
 }
 
 .map-pin.map-cluster {
-  width: 28px;
-  height: 28px;
-  font-size: 11px;
+  width: 30px;
+  height: 30px;
+  border-radius: 10px;
+  font-size: 10.5px;
+  letter-spacing: -0.02em;
   border-width: 2px;
   box-shadow:
     0 0 0 4px rgba(44, 39, 33, 0.14),
@@ -783,8 +785,8 @@ main.is-loading {
 .map-site-pin {
   position: absolute;
   transform: translate(-50%, -50%);
-  width: 26px;
-  height: 26px;
+  width: 28px;
+  height: 28px;
   border-radius: 8px;
   border: 1.5px solid #fdfaf3;
   display: flex;
@@ -798,8 +800,8 @@ main.is-loading {
 }
 
 .map-site-pin .pickaxe-icon {
-  width: 14px;
-  height: 14px;
+  width: 17px;
+  height: 17px;
   display: block;
   pointer-events: none;
 }
@@ -2159,30 +2161,19 @@ input[type="search"]::-webkit-search-cancel-button {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
   gap: 12px;
-  margin-bottom: 16px;
+  margin-bottom: 18px;
 }
 
-.sites-scroll-controls {
-  display: flex;
-  gap: 8px;
-}
-
-.sites-row-track {
+.sites-grid {
   display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: calc((100% - 40px) / 3);
-  gap: 20px;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  padding-bottom: 10px;
-  scrollbar-width: thin;
-  scrollbar-color: rgba(44, 39, 33, 0.25) transparent;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
 }
 
 .site-card {
   position: relative;
-  scroll-snap-align: start;
   background: var(--bg-card);
   border: 1px solid var(--border);
   border-radius: 18px;
@@ -2323,14 +2314,14 @@ input[type="search"]::-webkit-search-cancel-button {
 }
 
 @media (max-width: 960px) {
-  .sites-row-track {
-    grid-auto-columns: calc((100% - 20px) / 2);
+  .sites-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-@media (max-width: 640px) {
-  .sites-row-track {
-    grid-auto-columns: 84%;
+@media (max-width: 720px) {
+  .sites-grid {
+    grid-template-columns: 1fr;
   }
 }
 

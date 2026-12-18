@@ -19,8 +19,6 @@ export function initSitesSection(store: StateStore): void {
 
   const filterPills = document.querySelectorAll<HTMLButtonElement>(".site-filter-pill");
   const sitesCount = document.getElementById("sitesCount");
-  const prevBtn = document.getElementById("sitesPrevBtn") as HTMLButtonElement | null;
-  const nextBtn = document.getElementById("sitesNextBtn") as HTMLButtonElement | null;
   const mapSection = document.getElementById("indiaMapSection");
   const dinoById = new Map(store.getDinosaurs().map((d) => [d.id, d]));
 
@@ -123,18 +121,7 @@ export function initSitesSection(store: StateStore): void {
     pill.addEventListener("click", () => {
       const nextFilter = (pill.dataset.siteFilter as SiteFilter) || "all";
       store.setSiteFilter(nextFilter);
-      sitesGrid.scrollTo({ left: 0, behavior: "smooth" });
     });
-  });
-
-  prevBtn?.addEventListener("click", () => {
-    const step = Math.max(320, Math.round(sitesGrid.clientWidth * 0.68));
-    sitesGrid.scrollBy({ left: -step, behavior: "smooth" });
-  });
-
-  nextBtn?.addEventListener("click", () => {
-    const step = Math.max(320, Math.round(sitesGrid.clientWidth * 0.68));
-    sitesGrid.scrollBy({ left: step, behavior: "smooth" });
   });
 
   store.subscribe(() => {

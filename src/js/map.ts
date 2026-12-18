@@ -1,7 +1,7 @@
 import type { Dinosaur, EraFilter, PaleontologySite } from "../types.js";
 import { filterAndSortDinosaurs, type StateStore } from "./state.js";
 
-const PICKAXE_SVG = `<svg class="pickaxe-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" fill="currentColor"/></svg>`;
+const PICKAXE_SVG = `<svg class="pickaxe-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L14.5 9.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M8.5 3.8C13.6 3.5 18.7 7.6 20.2 15.5C17.8 11.4 15.9 9.5 13.7 8.4C12.3 7.2 10.6 5.6 8.5 3.8Z" fill="currentColor"/><rect x="13.2" y="6.8" width="3.2" height="3.2" rx="0.7" transform="rotate(45 14.8 8.4)" fill="currentColor" opacity="0.82"/></svg>`;
 
 export interface MapCluster {
   x: number;
@@ -137,6 +137,9 @@ export function initMap(store: StateStore, callbacks: MapCallbacks): void {
   const toggleSitesMapBtn = document.getElementById(
     "toggleSitesMapBtn"
   ) as HTMLButtonElement | null;
+  const toggleClustersMapBtn = document.getElementById(
+    "toggleClustersMapBtn"
+  ) as HTMLButtonElement | null;
 
   const dinoById = new Map(store.getDinosaurs().map((d) => [d.id, d]));
   const siteById = new Map<string, PaleontologySite>(store.getSites().map((s) => [s.id, s]));
@@ -206,13 +209,40 @@ export function initMap(store: StateStore, callbacks: MapCallbacks): void {
     const rect = indiaMapCanvas.getBoundingClientRect();
     const mapW = rect.width || 660;
     const mapH = rect.height || 880;
-    const clusters = clusterMapMarkers(visible, 26, mapW, mapH);
+    const clusters = state.clusterPins
+      ? clusterMapMarkers(visible, 26, mapW, mapH)
+      : visible.map((dino) => ({
+          x: dino.mapPos.x,
+          y: dino.mapPos.y,
+          items: [dino],
+        }));
+
+    // When showing all unclustered pins, nudge tight neighbors in a gentle spiral so 1–30 stay readable
+    const adjustedPositions = new Map<string, { x: number; y: number }>();
+    if (!state.clusterPins) {
+      const placed: Array<{ x: number; y: number }> = [];
+      for (const dino of visible) {
+        let px = dino.mapPos.x;
+        let py = dino.mapPos.y;
+        let step = 0;
+        while (placed.some((p) => Math.hypot(px - p.x, py - p.y) < 3.4) && step < 24) {
+          step += 1;
+          const angle = step * 2.39996;
+          const radius = 1.6 + step * 0.45;
+          px = Math.max(8, Math.min(92, dino.mapPos.x + Math.cos(angle) * radius));
+          py = Math.max(8, Math.min(92, dino.mapPos.y + Math.sin(angle) * radius));
+        }
+        placed.push({ x: px, y: py });
+        adjustedPositions.set(dino.id, { x: px, y: py });
+      }
+    }
 
     mapPinsLayer.innerHTML = "";
 
     clusters.forEach((cluster) => {
       if (cluster.items.length === 1) {
         const dino = cluster.items[0];
+        const coords = adjustedPositions.get(dino.id) ?? dino.mapPos;
         const pin = document.createElement("button");
         pin.type = "button";
         pin.className = "map-pin";
@@ -220,17 +250,16 @@ export function initMap(store: StateStore, callbacks: MapCallbacks): void {
         if (state.spotlightKind === "dino" && state.activeSpotlightId === dino.id) {
           pin.classList.add("active");
         }
-        pin.style.left = `${dino.mapPos.x}%`;
-        pin.style.top = `${dino.mapPos.y}%`;
+        pin.style.left = `${coords.x}%`;
+        pin.style.top = `${coords.y}%`;
         pin.setAttribute("aria-label", `${dino.name} — ${dino.region}`);
 
         const numSpan = document.createElement("span");
         numSpan.textContent = String(Number(dino.id));
 
         const tooltip = document.createElement("span");
-        tooltip.className =
-          `pin-tooltip ${getTooltipEdgeClass(dino.mapPos.x, dino.mapPos.y)}`.trim();
-        tooltip.textContent = `${dino.shortName} · ${dino.region.split(",")[0]}`;
+        tooltip.className = `pin-tooltip ${getTooltipEdgeClass(coords.x, coords.y)}`.trim();
+        tooltip.textContent = `#${Number(dino.id)} ${dino.shortName} · ${dino.region.split(",")[0]}`;
 
         pin.append(numSpan, tooltip);
         pin.addEventListener("click", (e) => {
@@ -252,17 +281,18 @@ export function initMap(store: StateStore, callbacks: MapCallbacks): void {
 
         clusterBtn.style.left = `${cluster.x}%`;
         clusterBtn.style.top = `${cluster.y}%`;
+        const plateNumbers = cluster.items.map((d) => Number(d.id)).join(", ");
         clusterBtn.setAttribute(
           "aria-label",
-          `Cluster of ${cluster.items.length} dinosaurs near ${cluster.items[0].region}`
+          `Cluster of ${cluster.items.length} dinosaurs (Plates ${plateNumbers}) near ${cluster.items[0].region}`
         );
 
         const countSpan = document.createElement("span");
-        countSpan.textContent = String(cluster.items.length);
+        countSpan.textContent = `${cluster.items.length}×`;
 
         const tooltip = document.createElement("span");
         tooltip.className = `pin-tooltip ${getTooltipEdgeClass(cluster.x, cluster.y)}`.trim();
-        tooltip.textContent = `${cluster.items.length} species · Click to expand`;
+        tooltip.textContent = `${cluster.items.length} species (Plates ${plateNumbers})`;
 
         clusterBtn.append(countSpan, tooltip);
         clusterBtn.addEventListener("click", (e) => {
@@ -420,6 +450,13 @@ export function initMap(store: StateStore, callbacks: MapCallbacks): void {
         : "Dig Pickaxes: Off";
     }
 
+    if (toggleClustersMapBtn) {
+      const showingAllPins = !state.clusterPins;
+      toggleClustersMapBtn.classList.toggle("active", showingAllPins);
+      toggleClustersMapBtn.setAttribute("aria-pressed", String(showingAllPins));
+      toggleClustersMapBtn.textContent = showingAllPins ? "All 30 Pins: On" : "Show All 30 Pins";
+    }
+
     const info = ERA_TIMELINE_INFO[state.era];
     if (timelineEraTitle) timelineEraTitle.textContent = info.title;
     if (timelineMaBadge) timelineMaBadge.textContent = info.ma;
@@ -508,6 +545,11 @@ export function initMap(store: StateStore, callbacks: MapCallbacks): void {
   toggleSitesMapBtn?.addEventListener("click", () => {
     closeClusterPopover();
     store.setShowSitesOnMap(!store.getState().showSitesOnMap);
+  });
+
+  toggleClustersMapBtn?.addEventListener("click", () => {
+    closeClusterPopover();
+    store.setClusterPins(!store.getState().clusterPins);
   });
 
   spotBackToDinoBtn?.addEventListener("click", () => {

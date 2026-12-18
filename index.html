@@ -159,11 +159,29 @@
             <span class="legend-item"
               ><i class="legend-dot era-cretaceous"></i>Late Cretaceous</span
             >
-            <span class="legend-item"><i class="legend-dot era-mixed"></i>Clustered Site</span>
+            <span class="legend-item"
+              ><i class="legend-dot era-mixed"></i>2&times;&ndash;6&times; Clustered (Total
+              30)</span
+            >
             <span class="legend-item legend-pick-item">
               <svg class="legend-pick is-active" viewBox="0 0 24 24" aria-hidden="true">
                 <path
-                  d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"
+                  d="M5 19L14.5 9.5"
+                  stroke="currentColor"
+                  stroke-width="2.4"
+                  stroke-linecap="round"
+                />
+                <path
+                  d="M8.5 3.8C13.6 3.5 18.7 7.6 20.2 15.5C17.8 11.4 15.9 9.5 13.7 8.4C12.3 7.2 10.6 5.6 8.5 3.8Z"
+                  fill="currentColor"
+                />
+                <rect
+                  x="13.2"
+                  y="6.8"
+                  width="3.2"
+                  height="3.2"
+                  rx="0.7"
+                  transform="rotate(45 14.8 8.4)"
                   fill="currentColor"
                 />
               </svg>
@@ -172,7 +190,22 @@
             <span class="legend-item legend-pick-item">
               <svg class="legend-pick is-historic" viewBox="0 0 24 24" aria-hidden="true">
                 <path
-                  d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"
+                  d="M5 19L14.5 9.5"
+                  stroke="currentColor"
+                  stroke-width="2.4"
+                  stroke-linecap="round"
+                />
+                <path
+                  d="M8.5 3.8C13.6 3.5 18.7 7.6 20.2 15.5C17.8 11.4 15.9 9.5 13.7 8.4C12.3 7.2 10.6 5.6 8.5 3.8Z"
+                  fill="currentColor"
+                />
+                <rect
+                  x="13.2"
+                  y="6.8"
+                  width="3.2"
+                  height="3.2"
+                  rx="0.7"
+                  transform="rotate(45 14.8 8.4)"
                   fill="currentColor"
                 />
               </svg>
@@ -188,6 +221,14 @@
               aria-pressed="true"
             >
               Dig Pickaxes: On
+            </button>
+            <button
+              id="toggleClustersMapBtn"
+              class="basin-chip site-toggle-chip"
+              type="button"
+              aria-pressed="false"
+            >
+              Show All 30 Pins
             </button>
             <button class="basin-chip active" data-basin="all" type="button">All Basins</button>
             <button class="basin-chip" data-basin="Lameta / Narmada" type="button">
@@ -329,27 +370,12 @@
           <span id="sitesCount" class="section-note"
             >Showing 11 Indian dig sites &amp; fossil parks</span
           >
-          <div class="sites-scroll-controls">
-            <button
-              id="sitesPrevBtn"
-              class="btn-outline btn-sm"
-              type="button"
-              aria-label="Scroll sites left"
-            >
-              &larr;
-            </button>
-            <button
-              id="sitesNextBtn"
-              class="btn-outline btn-sm"
-              type="button"
-              aria-label="Scroll sites right"
-            >
-              &rarr;
-            </button>
-          </div>
+          <span class="section-note"
+            >Click any site title to inspect its expedition photo on the map.</span
+          >
         </div>
 
-        <div id="sitesGrid" class="sites-row-track"></div>
+        <div id="sitesGrid" class="sites-grid"></div>
       </section>
 
       <!-- Expanded Field Plates Archive with Unified Search, Filter, Sort & Passport -->

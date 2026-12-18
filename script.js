@@ -1,0 +1,1037 @@
+(() => {
+  const DINOSAURS = [
+    {
+      id: "01",
+      name: "Rajasaurus narmadensis",
+      shortName: "Rajasaurus",
+      group: "Abelisaurid Theropod",
+      era: "Late Cretaceous (~67 Ma)",
+      eraKey: "cretaceous",
+      region: "Narmada Valley, Gujarat",
+      formation: "Lameta Formation",
+      diet: "Carnivore",
+      length: "~6.6 – 9 m",
+      weight: "~1.5 – 3 tons",
+      named: "Wilson et al., 2003",
+      fossils: "Partial skull, braincase, vertebrae, hip & hind limbs",
+      mapPos: { x: 24.5, y: 49.5 },
+      image: "assets/dinosaurs/01-rajasaurus-narmadensis.jpg",
+      story:
+        "Meaning 'king lizard of the Narmada', Rajasaurus was a stocky, muscular apex predator crowned by a single low horn on its forehead. Its short deep jaws and thick neck were adapted to ambush large sauropods.",
+      habitat:
+        "Prolific nesting grounds along the Narmada river floodplains, framed by volcanic Deccan flows and semi-arid riverbanks.",
+    },
+    {
+      id: "02",
+      name: "Barapasaurus tagorei",
+      shortName: "Barapasaurus",
+      group: "Early Sauropod",
+      era: "Early Jurassic (~190 Ma)",
+      eraKey: "jurassic",
+      region: "Pranhita-Godavari Basin, Telangana",
+      formation: "Kota Formation",
+      diet: "Herbivore",
+      length: "~12 – 14 m",
+      weight: "~7 tons",
+      named: "Jain et al., 1975",
+      fossils: "Over 300 bones from multiple individuals (no skull)",
+      mapPos: { x: 43.2, y: 61.5 },
+      image: "assets/dinosaurs/02-barapasaurus-tagorei.jpg",
+      story:
+        "One of the earliest well-known giant sauropods anywhere in the world, named 'big-legged lizard' and dedicated to poet Rabindranath Tagore. Its hollowed vertebrae foreshadowed later colossal sauropods.",
+      habitat:
+        "Lush Early Jurassic freshwater river basins surrounded by fossilized conifers, cycads, and tree ferns.",
+    },
+    {
+      id: "03",
+      name: "Isisaurus colberti",
+      shortName: "Isisaurus",
+      group: "Titanosaurian Sauropod",
+      era: "Late Cretaceous (~68 Ma)",
+      eraKey: "cretaceous",
+      region: "Dongargaon, Maharashtra",
+      formation: "Lameta Formation",
+      diet: "Herbivore",
+      length: "~18 m",
+      weight: "~14 tons",
+      named: "Jain & Bandyopadhyay, 1997",
+      fossils: "Well-preserved postcranial skeleton & fossilized dung",
+      mapPos: { x: 40.2, y: 57.2 },
+      image: "assets/dinosaurs/03-isisaurus-colberti.jpg",
+      story:
+        "Named after the Indian Statistical Institute (ISI), Isisaurus had high muscular shoulders, long forelimbs, and a shorter, steeply angled neck than most sauropods. Fossilized coprolites reveal it fed on leaves and fungi.",
+      habitat:
+        "Warm seasonal lakes and alluvial plains across central-western India near the close of the Cretaceous.",
+    },
+    {
+      id: "04",
+      name: "Kotasaurus yamanpalliensis",
+      shortName: "Kotasaurus",
+      group: "Basal Sauropod",
+      era: "Early Jurassic (~195 Ma)",
+      eraKey: "jurassic",
+      region: "Yamanpalli, Telangana",
+      formation: "Kota Formation",
+      diet: "Herbivore",
+      length: "~9 m",
+      weight: "~2.5 tons",
+      named: "Yadagiri, 1988",
+      fossils: "Over 840 skeletal elements from ~12 individuals",
+      mapPos: { x: 46.2, y: 62.8 },
+      image: "assets/dinosaurs/04-kotasaurus-yamanpalliensis.jpg",
+      story:
+        "A crucial evolutionary bridge between early prosauropods and true giant sauropods, Kotasaurus walked on four pillar-like legs yet retained a relatively lean, flexible torso and spoon-shaped teeth.",
+      habitat:
+        "Braided river floodplains of the Godavari trough shared with early mammals, fishes, and Barapasaurus.",
+    },
+    {
+      id: "05",
+      name: "Indosuchus raptorius",
+      shortName: "Indosuchus",
+      group: "Abelisaurid Theropod",
+      era: "Late Cretaceous (~68 Ma)",
+      eraKey: "cretaceous",
+      region: "Jabalpur, Madhya Pradesh",
+      formation: "Lameta Formation",
+      diet: "Carnivore",
+      length: "~7 m",
+      weight: "~1.2 tons",
+      named: "Huene & Matley, 1933",
+      fossils: "Three partial skulls & cranial bones from Bara Simla Hill",
+      mapPos: { x: 41.5, y: 46.8 },
+      image: "assets/dinosaurs/05-indosuchus-raptorius.jpg",
+      story:
+        "Meaning 'Indian crocodile', Indosuchus had a flattened skull roof with narrow temporal openings and curved serrated teeth. Originally compared to tyrannosaurs, it is now recognized as a Gondwanan abelisaurid.",
+      habitat:
+        "Wooded floodplains and nesting hills around ancient Jabalpur beside titanosaur herds.",
+    },
+    {
+      id: "06",
+      name: "Indosaurus matleyi",
+      shortName: "Indosaurus",
+      group: "Abelisaurid Theropod",
+      era: "Late Cretaceous (~69 Ma)",
+      eraKey: "cretaceous",
+      region: "Jabalpur, Madhya Pradesh",
+      formation: "Lameta Formation",
+      diet: "Carnivore",
+      length: "~6 m",
+      weight: "~700 kg",
+      named: "Huene & Matley, 1933",
+      fossils: "Braincase & thickened skull roof fragments",
+      mapPos: { x: 44.5, y: 47.4 },
+      image: "assets/dinosaurs/06-indosaurus-matleyi.jpg",
+      story:
+        "Distinguished by thickened orbital bones suggesting bony ridges or small horns above its eyes, Indosaurus hunted alongside Indosuchus across central India's Lameta beds.",
+      habitat:
+        "Semi-arid river valleys punctuated by seasonal lakes and early Deccan basalt landscapes.",
+    },
+    {
+      id: "07",
+      name: "Jainosaurus septentrionalis",
+      shortName: "Jainosaurus",
+      group: "Titanosaurian Sauropod",
+      era: "Late Cretaceous (~68 Ma)",
+      eraKey: "cretaceous",
+      region: "Jabalpur & Rahioli, MP / Gujarat",
+      formation: "Lameta Formation",
+      diet: "Herbivore",
+      length: "~18 m",
+      weight: "~15 tons",
+      named: "Hunt et al., 1994",
+      fossils: "Braincase, humerus, ribs, and limb elements",
+      mapPos: { x: 38.6, y: 48.2 },
+      image: "assets/dinosaurs/07-jainosaurus-septentrionalis.jpg",
+      story:
+        "Named in honor of pioneering Indian paleontologist Sohan Lal Jain, Jainosaurus was a broad-chested titanosaur whose wide stance and sweeping tail dominated Late Cretaceous central India.",
+      habitat:
+        "Open riverside savannas and palm-lined floodplains stretching between Madhya Pradesh and Gujarat.",
+    },
+    {
+      id: "08",
+      name: "Alwalkeria maleriensis",
+      shortName: "Alwalkeria",
+      group: "Basal Saurischian",
+      era: "Late Triassic (~225 Ma)",
+      eraKey: "triassic",
+      region: "Godavari Valley, Telangana",
+      formation: "Lower Maleri Formation",
+      diet: "Omnivore",
+      length: "~1.5 m",
+      weight: "~5 – 10 kg",
+      named: "Chatterjee & Creisler, 1994",
+      fossils: "Partial skull, vertebrae, femur & ankle bones",
+      mapPos: { x: 41.2, y: 63.8 },
+      image: "assets/dinosaurs/08-alwalkeria-maleriensis.jpg",
+      story:
+        "One of the oldest dinosaurs ever discovered in India—a nimble, small-bodied biped whose varied tooth shapes suggest an opportunistic diet of insects, small reptiles, and tender plants.",
+      habitat:
+        "Red-bed river floodplains of Late Triassic Gondwana long before flowering plants existed.",
+    },
+    {
+      id: "09",
+      name: "Laevisuchus indicus",
+      shortName: "Laevisuchus",
+      group: "Noasaurid Theropod",
+      era: "Late Cretaceous (~68 Ma)",
+      eraKey: "cretaceous",
+      region: "Jabalpur, Madhya Pradesh",
+      formation: "Lameta Formation",
+      diet: "Carnivore",
+      length: "~2 m",
+      weight: "~25 kg",
+      named: "Huene & Matley, 1933",
+      fossils: "Three cervical and one dorsal vertebra",
+      mapPos: { x: 43.2, y: 50.4 },
+      image: "assets/dinosaurs/09-laevisuchus-indicus.jpg",
+      story:
+        "Meaning 'light crocodile', Laevisuchus was a swift, slender predator related to Madagascar's Masiakasaurus—darting after small prey in the shadow of towering titanosaurs.",
+      habitat:
+        "Dry shrubland edges and sandy river terraces around central India's Lameta basins.",
+    },
+    {
+      id: "10",
+      name: "Jaklapallisaurus asymmetrica",
+      shortName: "Jaklapallisaurus",
+      group: "Basal Sauropodomorph",
+      era: "Late Triassic (~208 Ma)",
+      eraKey: "triassic",
+      region: "Jaklapalli, Telangana",
+      formation: "Lower Dharmaram Formation",
+      diet: "Herbivore",
+      length: "~4 – 5 m",
+      weight: "~250 kg",
+      named: "Novas et al., 2011",
+      fossils: "Hind limb, ankle, pelvic fragments & tail vertebrae",
+      mapPos: { x: 44.8, y: 65.4 },
+      image: "assets/dinosaurs/10-jaklapallisaurus-asymmetrica.jpg",
+      story:
+        "Named after Jaklapalli village in Telangana, this early plant-eater could rear onto two legs to browse high conifers while moving comfortably on four when grazing.",
+      habitat:
+        "Conifer-shaded Late Triassic river valleys alongside early herrerasaurian hunters.",
+    },
+    {
+      id: "11",
+      name: "Rahiolisaurus gujaratensis",
+      shortName: "Rahiolisaurus",
+      group: "Abelisaurid Theropod",
+      era: "Late Cretaceous (~67 Ma)",
+      eraKey: "cretaceous",
+      region: "Rahioli, Gujarat",
+      formation: "Lameta Formation",
+      diet: "Carnivore",
+      length: "~6 – 8 m",
+      weight: "~1.5 – 2 tons",
+      named: "Novas et al., 2010",
+      fossils: "Multiple disassociated skeletons (at least 7 individuals)",
+      mapPos: { x: 21.8, y: 47.4 },
+      image: "assets/dinosaurs/11-rahiolisaurus-gujaratensis.jpg",
+      story:
+        "Discovered in a remarkable bonebed at Rahioli containing multiple individuals of different ages, Rahiolisaurus was taller and more slender-limbed than Rajasaurus, suggesting possible pack or seasonal gathering behavior.",
+      habitat:
+        "Dinosaur nesting grounds and sandy floodplains in eastern Gujarat.",
+    },
+    {
+      id: "12",
+      name: "Tharosaurus indicus",
+      shortName: "Tharosaurus",
+      group: "Dicraeosaurid Sauropod",
+      era: "Middle Jurassic (~167 Ma)",
+      eraKey: "jurassic",
+      region: "Jaisalmer, Rajasthan",
+      formation: "Jaisalmer Formation",
+      diet: "Herbivore",
+      length: "~10 – 12 m",
+      weight: "~4 tons",
+      named: "Bajpai et al., 2023",
+      fossils: "Cervical, dorsal & caudal vertebrae and rib fragments",
+      mapPos: { x: 17.5, y: 37.8 },
+      image: "assets/dinosaurs/12-tharosaurus-indicus.jpg",
+      story:
+        "Named after the Thar Desert, Tharosaurus is the oldest known diplodocoid and the first dicraeosaurid discovered in India—revealing that long-necked sauropods diversified along India's ancient Tethys coast.",
+      habitat:
+        "Warm Middle Jurassic coastal lagoons and fern-lined shorelines along the ancient Tethys Sea.",
+    },
+    {
+      id: "13",
+      name: "Maleriraptor kuttyi",
+      shortName: "Maleriraptor",
+      group: "Herrerasaurian Theropod",
+      era: "Late Triassic (~220 Ma)",
+      eraKey: "triassic",
+      region: "Adilabad / Pranhita-Godavari, Telangana",
+      formation: "Upper Maleri Formation",
+      diet: "Carnivore",
+      length: "~2 – 2.5 m",
+      weight: "~30 – 45 kg",
+      named: "Ezcurra et al., 2025",
+      fossils: "Vertebrae, sacrum, ilium & pelvic remains",
+      mapPos: { x: 42.5, y: 59.6 },
+      image: "assets/dinosaurs/13-maleriraptor-kuttyi.jpg",
+      story:
+        "A nimble, early bipedal predator honoring Indian paleontologist T.S. Kutty. Its discovery bridges the gap between early South American herrerasaurids and later Triassic dinosaurs in India.",
+      habitat:
+        "Seasonally wet Late Triassic riverbanks teeming with early rhynchosaurs and phytosaurs.",
+    },
+    {
+      id: "14",
+      name: "Nambalia roychowdhurii",
+      shortName: "Nambalia",
+      group: "Basal Sauropodomorph",
+      era: "Late Triassic (~210 Ma)",
+      eraKey: "triassic",
+      region: "Nambal, Telangana",
+      formation: "Upper Maleri / Dharmaram Fm",
+      diet: "Herbivore",
+      length: "~4 m",
+      weight: "~200 kg",
+      named: "Novas et al., 2011",
+      fossils: "Articulated hind limbs, pelvic girdle & vertebrae",
+      mapPos: { x: 46.8, y: 64.5 },
+      image: "assets/dinosaurs/14-nambalia-roychowdhurii.jpg",
+      story:
+        "Found near Nambal village in the Pranhita-Godavari basin alongside Jaklapallisaurus, Nambalia shows how diverse early plant-eating dinosaurs already were in Late Triassic India.",
+      habitat:
+        "Subtropical conifer and cycad woodlands bordering braided river channels.",
+    },
+    {
+      id: "15",
+      name: "Lamplughsaura dharmaramensis",
+      shortName: "Lamplughsaura",
+      group: "Basal Sauropod",
+      era: "Early Jurassic (~198 Ma)",
+      eraKey: "jurassic",
+      region: "Dharmaram, Telangana",
+      formation: "Upper Dharmaram Formation",
+      diet: "Herbivore",
+      length: "~10 m",
+      weight: "~3 – 4 tons",
+      named: "Kutty et al., 2007",
+      fossils: "Several partial skeletons including skull & limb bones",
+      mapPos: { x: 40.4, y: 66.2 },
+      image: "assets/dinosaurs/15-lamplughsaura-dharmaramensis.jpg",
+      story:
+        "Named for geologist Pamela Lamplugh Robinson, Lamplughsaura was a sturdy quadrupedal pioneer of the sauropod lineage with curved thumb claws and thick, column-like legs.",
+      habitat:
+        "Early Jurassic floodplains recovering in the wake of the Triassic-Jurassic transition.",
+    },
+    {
+      id: "16",
+      name: "Dandakosaurus indicus",
+      shortName: "Dandakosaurus",
+      group: "Early Theropod",
+      era: "Early Jurassic (~185 Ma)",
+      eraKey: "jurassic",
+      region: "Yamanpalli (Dandakaranya), Telangana",
+      formation: "Kota Formation",
+      diet: "Carnivore",
+      length: "~6 – 8 m",
+      weight: "~1 ton",
+      named: "Yadagiri, 1982",
+      fossils: "Pubis & partial pelvic/vertebral remains",
+      mapPos: { x: 45.4, y: 60.2 },
+      image: "assets/dinosaurs/16-dandakosaurus-indicus.jpg",
+      story:
+        "Named after the historic Dandakaranya forest region, Dandakosaurus was an Early Jurassic carnivore that likely preyed on young Kotasaurus and Barapasaurus along the Kota rivers.",
+      habitat:
+        "Lush riverine forests and limestone-rich lake margins of the Kota basin.",
+    },
+    {
+      id: "17",
+      name: "Titanosaurus indicus",
+      shortName: "Titanosaurus indicus",
+      group: "Titanosaurian Sauropod",
+      era: "Late Cretaceous (~68 Ma)",
+      eraKey: "cretaceous",
+      region: "Jabalpur, Madhya Pradesh",
+      formation: "Lameta Formation",
+      diet: "Herbivore",
+      length: "~12 – 15 m",
+      weight: "~10 – 13 tons",
+      named: "Lydekker, 1877",
+      fossils: "Caudal vertebrae & femur (collected in 1828)",
+      mapPos: { x: 46.2, y: 49.4 },
+      image: "assets/dinosaurs/17-titanosaurus-indicus.jpg",
+      story:
+        "The very first dinosaur species ever scientifically named from India—unearthed by William Henry Sleeman in Jabalpur in 1828 and later used by Richard Lydekker to establish the entire Titanosauria clade.",
+      habitat:
+        "Bara Simla Hill floodplains and palm-dotted Cretaceous riverbanks in central India.",
+    },
+    {
+      id: "18",
+      name: "Titanosaurus blanfordi",
+      shortName: "Titanosaurus blanfordi",
+      group: "Titanosaurian Sauropod",
+      era: "Late Cretaceous (~68 Ma)",
+      eraKey: "cretaceous",
+      region: "Pisdura, Maharashtra",
+      formation: "Lameta Formation",
+      diet: "Herbivore",
+      length: "~14 – 16 m",
+      weight: "~12 tons",
+      named: "Lydekker, 1879",
+      fossils: "Distinctive elongated caudal vertebrae",
+      mapPos: { x: 42.4, y: 55.2 },
+      image: "assets/dinosaurs/18-titanosaurus-blanfordi.jpg",
+      story:
+        "Named after geologist W.T. Blanford from fossils at Pisdura in Maharashtra, this Late Cretaceous sauropod left abundant remains alongside fossilized freshwater mollusks and dinosaur eggs.",
+      habitat:
+        "Broad alluvial river systems of the Wardha-Pranhita valley before the Deccan eruptions.",
+    },
+    {
+      id: "19",
+      name: "Pradhania gracilis",
+      shortName: "Pradhania",
+      group: "Massospondylid Sauropodomorph",
+      era: "Early Jurassic (~198 Ma)",
+      eraKey: "jurassic",
+      region: "Pranhita-Godavari Basin, Telangana",
+      formation: "Upper Dharmaram Formation",
+      diet: "Herbivore",
+      length: "~4 – 5 m",
+      weight: "~250 – 350 kg",
+      named: "Kutty et al., 2007",
+      fossils: "Partial skull, maxilla, teeth, vertebrae & limb elements",
+      mapPos: { x: 43.0, y: 64.8 },
+      image: "assets/dinosaurs/19-pradhania-gracilis.jpg",
+      story:
+        "A slender, graceful Early Jurassic sauropodomorph closely related to South Africa's Massospondylus, offering key evidence of Gondwanan land connections.",
+      habitat:
+        "Fern-carpeted Early Jurassic river valleys alongside early true sauropods like Lamplughsaura.",
+    },
+    {
+      id: "20",
+      name: "Ceratocaudia antiqua",
+      shortName: "Ceratocaudia",
+      group: "Basal Macronarian Sauropod",
+      era: "Early-Mid Jurassic (~175 Ma)",
+      eraKey: "jurassic",
+      region: "Kutch (Khadir Uplift), Gujarat",
+      formation: "Kaladongar Formation",
+      diet: "Herbivore",
+      length: "~7 m",
+      weight: "~2 – 3 tons",
+      named: "Natarajan et al., 2026",
+      fossils: "Over 180 bone elements (IITBR3–IITBR59) including vertebrae & limbs",
+      mapPos: { x: 16.5, y: 47.0 },
+      image: "assets/dinosaurs/20-ceratocaudia-antiqua.jpg",
+      story:
+        "Described by IIT Bombay researchers, this diminutive neosauropod had a distinctive horn-like crest on its front tail vertebrae and ball-and-socket tail joints built for defensive whipping.",
+      habitat:
+        "Calm estuarine channels and cycad-lined coastal islands in the ancient Kachchh Basin.",
+    },
+    {
+      id: "21",
+      name: "Bruhathkayosaurus matleyi",
+      shortName: "Bruhathkayosaurus",
+      group: "Titanosaurian Sauropod (Debated)",
+      era: "Late Cretaceous (~70 Ma)",
+      eraKey: "cretaceous",
+      region: "Ariyalur, Tamil Nadu",
+      formation: "Kallamedu Formation",
+      diet: "Herbivore",
+      length: "~30 – 35 m (disputed)",
+      weight: "~60+ tons (disputed)",
+      named: "Yadagiri & Ayyasami, 1989",
+      fossils: "Giant limb & pelvic elements (weathered/lost; widely debated)",
+      mapPos: { x: 41.2, y: 81.8 },
+      image: "assets/dinosaurs/21-bruhathkayosaurus-matleyi.jpg",
+      story:
+        "Named 'huge-bodied lizard', Bruhathkayosaurus became legendary for estimates rivaling the largest sauropods ever—though extreme fossil weathering and loss of the original bones keep its true scale debated.",
+      habitat:
+        "Southern Indian coastal floodplains and palm-fringed river deltas near the Cretaceous sea.",
+    },
+    {
+      id: "22",
+      name: "Brachypodosaurus gravis",
+      shortName: "Brachypodosaurus",
+      group: "Armored Thyreophoran (Nomen Dubium)",
+      era: "Late Cretaceous (~68 Ma)",
+      eraKey: "cretaceous",
+      region: "Chota Simla, Jabalpur, MP",
+      formation: "Lameta Formation",
+      diet: "Herbivore",
+      length: "~4 – 5 m (est.)",
+      weight: "~1.5 tons (est.)",
+      named: "Chakravarti, 1934",
+      fossils: "Isolated humerus bone from Chota Simla Hill",
+      mapPos: { x: 40.4, y: 45.2 },
+      image: "assets/dinosaurs/22-brachypodosaurus-gravis.jpg",
+      story:
+        "Described by D.K. Chakravarti from a heavy forelimb bone as an Indian armored dinosaur or stegosaur—one of the rare hints of armored herbivores in central India's Lameta beds.",
+      habitat:
+        "Lowland cycad scrub and forested river margins around Jabalpur.",
+    },
+    {
+      id: "23",
+      name: "Jubbulpuria tenuis",
+      shortName: "Jubbulpuria",
+      group: "Noasaurid / Ceratosaurian Theropod",
+      era: "Late Cretaceous (~68 Ma)",
+      eraKey: "cretaceous",
+      region: "Jabalpur, Madhya Pradesh",
+      formation: "Lameta Formation",
+      diet: "Carnivore",
+      length: "~1.2 – 1.8 m",
+      weight: "~10 – 15 kg",
+      named: "Huene & Matley, 1933",
+      fossils: "Two slender dorsal vertebrae from Bara Simla Hill",
+      mapPos: { x: 44.8, y: 45.4 },
+      image: "assets/dinosaurs/23-jubbulpuria-tenuis.jpg",
+      story:
+        "Named after Jabalpur, this tiny nimble predator hunted insects and small vertebrates under the feet of massive titanosaurs.",
+      habitat:
+        "Dry grassland edges and rocky river terraces of Late Cretaceous central India.",
+    },
+    {
+      id: "24",
+      name: "Compsosuchus solus",
+      shortName: "Compsosuchus",
+      group: "Abelisauroid Theropod",
+      era: "Late Cretaceous (~68 Ma)",
+      eraKey: "cretaceous",
+      region: "Jabalpur, Madhya Pradesh",
+      formation: "Lameta Formation",
+      diet: "Carnivore",
+      length: "~2 m",
+      weight: "~20 – 30 kg",
+      named: "Huene & Matley, 1933",
+      fossils: "Isolated axis (neck) vertebra",
+      mapPos: { x: 47.8, y: 47.0 },
+      image: "assets/dinosaurs/24-compsosuchus-solus.jpg",
+      story:
+        "Meaning 'pretty crocodile', Compsosuchus was a small-bodied theropod from Bara Simla Hill, now regarded as a likely relative of small Gondwanan noasaurids.",
+      habitat:
+        "Warm seasonal floodplains shared with diverse small theropods and lizards.",
+    },
+    {
+      id: "25",
+      name: "Coeluroides largus",
+      shortName: "Coeluroides",
+      group: "Abelisauroid Theropod (Nomen Dubium)",
+      era: "Late Cretaceous (~68 Ma)",
+      eraKey: "cretaceous",
+      region: "Bara Simla Hill, Jabalpur, MP",
+      formation: "Lameta Formation",
+      diet: "Carnivore",
+      length: "~2 – 3 m",
+      weight: "~40 kg",
+      named: "Huene & Matley, 1933",
+      fossils: "Three isolated dorsal vertebrae",
+      mapPos: { x: 39.2, y: 50.8 },
+      image: "assets/dinosaurs/25-coeluroides-largus.jpg",
+      story:
+        "Described by von Huene and Matley as a medium-small predatory theropod from Jabalpur's famous Bara Simla bonebed.",
+      habitat:
+        "Open fern-dotted riverbanks along the ancient Narmada-Lameta drainage.",
+    },
+    {
+      id: "26",
+      name: "Dryptosauroides grandis",
+      shortName: "Dryptosauroides",
+      group: "Abelisaurid Theropod (Nomen Dubium)",
+      era: "Late Cretaceous (~68 Ma)",
+      eraKey: "cretaceous",
+      region: "Jabalpur, Madhya Pradesh",
+      formation: "Lameta Formation",
+      diet: "Carnivore",
+      length: "~6 – 7 m",
+      weight: "~1 ton",
+      named: "Huene & Matley, 1933",
+      fossils: "Six dorsal vertebrae from Bara Simla Hill",
+      mapPos: { x: 45.6, y: 51.6 },
+      image: "assets/dinosaurs/26-dryptosauroides-grandis.jpg",
+      story:
+        "Named for a superficial resemblance to North America's Dryptosaurus, modern studies place these robust vertebrae among India's Late Cretaceous abelisaurids.",
+      habitat:
+        "Sandstone ridges and wooded river valleys frequented by nesting titanosaurs.",
+    },
+    {
+      id: "27",
+      name: "Ornithomimoides mobilis",
+      shortName: "Ornithomimoides",
+      group: "Ceratosaurian Theropod (Nomen Dubium)",
+      era: "Late Cretaceous (~68 Ma)",
+      eraKey: "cretaceous",
+      region: "Bara Simla Hill, Jabalpur, MP",
+      formation: "Lameta Formation",
+      diet: "Carnivore",
+      length: "~2 – 3 m",
+      weight: "~35 kg",
+      named: "Huene & Matley, 1933",
+      fossils: "Five dorsal vertebrae",
+      mapPos: { x: 47.8, y: 49.8 },
+      image: "assets/dinosaurs/27-ornithomimoides-mobilis.jpg",
+      story:
+        "Originally thought to resemble swift ostrich-mimic dinosaurs, Ornithomimoides is now recognized as a slender Gondwanan abelisauroid runner.",
+      habitat:
+        "Semi-arid alluvial flats and scrubland of Late Cretaceous central India.",
+    },
+    {
+      id: "28",
+      name: "Orthogoniosaurus matleyi",
+      shortName: "Orthogoniosaurus",
+      group: "Theropod (Nomen Dubium)",
+      era: "Late Cretaceous (~68 Ma)",
+      eraKey: "cretaceous",
+      region: "Jabalpur, Madhya Pradesh",
+      formation: "Lameta Formation",
+      diet: "Carnivore",
+      length: "~5 – 6 m (est.)",
+      weight: "~600 kg (est.)",
+      named: "Das-Gupta, 1931",
+      fossils: "Single serrated theropod tooth",
+      mapPos: { x: 41.8, y: 52.2 },
+      image: "assets/dinosaurs/28-orthogoniosaurus-matleyi.jpg",
+      story:
+        "Described by Indian geologist H.C. Das-Gupta in 1931 from a distinctive straight-edged predatory tooth found in Jabalpur's Lameta beds.",
+      habitat:
+        "Dry riverbanks and Deccan volcanic-margin basins.",
+    },
+    {
+      id: "29",
+      name: "Lametasaurus indicus",
+      shortName: "Lametasaurus",
+      group: "Historical Chimera (Abelisaurid / Armored)",
+      era: "Late Cretaceous (~68 Ma)",
+      eraKey: "cretaceous",
+      region: "Bara Simla Hill, Jabalpur, MP",
+      formation: "Lameta Formation",
+      diet: "Debated",
+      length: "~5 – 7 m (est.)",
+      weight: "~1 – 2 tons (est.)",
+      named: "Matley, 1923",
+      fossils: "Pelvis, sacrum, tibia & osteoderm armor scutes",
+      mapPos: { x: 37.2, y: 46.2 },
+      image: "assets/dinosaurs/29-lametasaurus-indicus.jpg",
+      story:
+        "Originally pictured as an armored dinosaur because armor scutes were found alongside theropod limb bones; modern paleontologists consider it a mixed fossil assemblage of abelisaurid and titanosaur/crocodilian remains.",
+      habitat:
+        "Bara Simla Hill's dense mixed fossil bonebeds where multiple species accumulated.",
+    },
+    {
+      id: "30",
+      name: "Dravidosaurus blanfordi",
+      shortName: "Dravidosaurus",
+      group: "Historical Taxon (Stegosaur vs. Plesiosaur)",
+      era: "Late Cretaceous (~89 Ma)",
+      eraKey: "cretaceous",
+      region: "Ariyalur, Tamil Nadu",
+      formation: "Trichinopoly Group",
+      diet: "Debated",
+      length: "~3 m (historical)",
+      weight: "~250 kg (historical)",
+      named: "Yadagiri & Ayyasami, 1979",
+      fossils: "Weathered skull, sacrum & plate-like bones",
+      mapPos: { x: 38.8, y: 83.8 },
+      image: "assets/dinosaurs/30-dravidosaurus-blanfordi.jpg",
+      story:
+        "Historically celebrated as the last surviving stegosaur from southern India, though later re-examinations of the marine limestone beds suggest the weathered bones likely belonged to a plesiosaur.",
+      habitat:
+        "Shallow coastal marine and estuarine sediments along Tamil Nadu's Cretaceous shoreline.",
+    },
+  ];
+
+  const heroZone = document.getElementById("heroZone");
+  const trailStage = document.getElementById("trailStage");
+  const toggleTrailBtn = document.getElementById("toggleTrailBtn");
+  const cursorHint = document.getElementById("cursorHint");
+
+  const mapPinsLayer = document.getElementById("mapPinsLayer");
+  const eraPills = document.querySelectorAll(".era-pill");
+  const spotImg = document.getElementById("spotImg");
+  const spotPlate = document.getElementById("spotPlate");
+  const spotEraBadge = document.getElementById("spotEraBadge");
+  const spotName = document.getElementById("spotName");
+  const spotGroup = document.getElementById("spotGroup");
+  const spotRegion = document.getElementById("spotRegion");
+  const spotFormation = document.getElementById("spotFormation");
+  const spotLength = document.getElementById("spotLength");
+  const spotDiet = document.getElementById("spotDiet");
+  const spotSummary = document.getElementById("spotSummary");
+  const spotOpenBookBtn = document.getElementById("spotOpenBookBtn");
+
+  const plateGrid = document.getElementById("plateGrid");
+
+  const plateModal = document.getElementById("plateModal");
+  const modalBackdrop = document.getElementById("modalBackdrop");
+  const modalCloseBtn = document.getElementById("modalCloseBtn");
+  const modalImg = document.getElementById("modalImg");
+  const modalCaptionBar = document.getElementById("modalCaptionBar");
+  const modalIndex = document.getElementById("modalIndex");
+  const modalStatusTag = document.getElementById("modalStatusTag");
+  const modalTitle = document.getElementById("modalTitle");
+  const modalGroup = document.getElementById("modalGroup");
+  const modalEra = document.getElementById("modalEra");
+  const modalRegion = document.getElementById("modalRegion");
+  const modalFormation = document.getElementById("modalFormation");
+  const modalDiet = document.getElementById("modalDiet");
+  const modalLength = document.getElementById("modalLength");
+  const modalWeight = document.getElementById("modalWeight");
+  const modalNamed = document.getElementById("modalNamed");
+  const modalFossils = document.getElementById("modalFossils");
+  const modalStory = document.getElementById("modalStory");
+  const modalHabitat = document.getElementById("modalHabitat");
+  const modalPrevBtn = document.getElementById("modalPrevBtn");
+  const modalNextBtn = document.getElementById("modalNextBtn");
+
+  let activeSpotlightIndex = 0;
+  let activeModalIndex = 0;
+  let activeEraFilter = "all";
+
+  // Pre-build & pre-decode trail cards once for smooth compositor animation
+  const trailPool = DINOSAURS.map((dino) => {
+    const card = document.createElement("div");
+    card.className = "trail-card";
+
+    const img = document.createElement("img");
+    img.src = dino.image;
+    img.alt = "";
+    img.decoding = "async";
+    if (typeof img.decode === "function") {
+      img.decode().catch(() => {});
+    }
+
+    const caption = document.createElement("div");
+    caption.className = "trail-caption";
+    caption.textContent = `${dino.id} · ${dino.shortName}`;
+
+    card.append(img, caption);
+    trailStage.appendChild(card);
+    return { card, anim: null, active: false };
+  });
+
+  // Render Interactive India Map Pins & Spotlight
+  function renderMapPins() {
+    mapPinsLayer.innerHTML = "";
+    DINOSAURS.forEach((dino, index) => {
+      const pin = document.createElement("button");
+      pin.type = "button";
+      pin.className = "map-pin";
+      pin.dataset.era = dino.eraKey;
+      pin.style.left = `${dino.mapPos.x}%`;
+      pin.style.top = `${dino.mapPos.y}%`;
+      pin.setAttribute("aria-label", `${dino.name} — ${dino.region}`);
+
+      const numSpan = document.createElement("span");
+      numSpan.textContent = String(index + 1);
+
+      const tooltip = document.createElement("span");
+      tooltip.className = "pin-tooltip";
+      tooltip.textContent = `${dino.shortName} · ${dino.region.split(",")[0]}`;
+
+      pin.append(numSpan, tooltip);
+      pin.addEventListener("click", () => selectSpotlight(index));
+      mapPinsLayer.appendChild(pin);
+    });
+    updatePinStates();
+  }
+
+  function updatePinStates() {
+    const pins = mapPinsLayer.querySelectorAll(".map-pin");
+    pins.forEach((pin, idx) => {
+      const dino = DINOSAURS[idx];
+      const matchesEra = activeEraFilter === "all" || dino.eraKey === activeEraFilter;
+      pin.classList.toggle("dimmed", !matchesEra);
+      pin.classList.toggle("active", idx === activeSpotlightIndex);
+    });
+  }
+
+  function selectSpotlight(index) {
+    activeSpotlightIndex = index;
+    const dino = DINOSAURS[index];
+    spotImg.src = dino.image;
+    spotImg.alt = `${dino.name} watercolor plate`;
+    spotPlate.textContent = `Plate ${dino.id}`;
+    spotEraBadge.textContent = dino.era;
+    spotName.textContent = dino.name;
+    spotGroup.textContent = dino.group;
+    spotRegion.textContent = dino.region;
+    spotFormation.textContent = dino.formation;
+    spotLength.textContent = dino.length;
+    spotDiet.textContent = dino.diet;
+    spotSummary.textContent = dino.story;
+    updatePinStates();
+  }
+
+  eraPills.forEach((pill) => {
+    pill.addEventListener("click", () => {
+      activeEraFilter = pill.dataset.era;
+      eraPills.forEach((p) => p.classList.toggle("active", p === pill));
+      // If current spotlight doesn't match the chosen era, jump to first match
+      if (
+        activeEraFilter !== "all" &&
+        DINOSAURS[activeSpotlightIndex].eraKey !== activeEraFilter
+      ) {
+        const firstMatch = DINOSAURS.findIndex((d) => d.eraKey === activeEraFilter);
+        if (firstMatch !== -1) selectSpotlight(firstMatch);
+      } else {
+        updatePinStates();
+      }
+    });
+  });
+
+  spotOpenBookBtn.addEventListener("click", () => {
+    openModal(activeSpotlightIndex);
+  });
+
+  // Render Bigger, Richer Archive Cards
+  function renderGrid() {
+    plateGrid.innerHTML = "";
+    DINOSAURS.forEach((dino, index) => {
+      const card = document.createElement("button");
+      card.type = "button";
+      card.className = "plate-card";
+      card.innerHTML = `
+        <img src="${dino.image}" alt="${dino.name} watercolor plate" loading="lazy" />
+        <div class="plate-meta">
+          <span>Plate ${dino.id} &middot; ${dino.era}</span>
+          <span>${dino.diet}</span>
+        </div>
+        <h3 class="plate-name">${dino.name}</h3>
+        <p class="plate-clade">${dino.group}</p>
+        <div class="plate-stats-row">
+          <div class="plate-stat-cell">
+            <span>Length</span>
+            <strong>${dino.length}</strong>
+          </div>
+          <div class="plate-stat-cell">
+            <span>Weight</span>
+            <strong>${dino.weight}</strong>
+          </div>
+          <div class="plate-stat-cell">
+            <span>Formation</span>
+            <strong>${dino.formation.replace(" Formation", "")}</strong>
+          </div>
+        </div>
+        <p class="plate-excerpt">${dino.story}</p>
+        <div class="plate-card-footer">
+          <span>${dino.region}</span>
+          <span class="plate-open-link">Open Journal &rarr;</span>
+        </div>
+      `;
+      card.addEventListener("click", () => openModal(index));
+      plateGrid.appendChild(card);
+    });
+  }
+
+  // Big Book-Style Modal Controls
+  function openModal(index) {
+    activeModalIndex = (index + DINOSAURS.length) % DINOSAURS.length;
+    const dino = DINOSAURS[activeModalIndex];
+
+    modalImg.src = dino.image;
+    modalImg.alt = `${dino.name} watercolor illustration`;
+    modalCaptionBar.textContent = `Plate ${dino.id} — ${dino.name} (${dino.named})`;
+    modalIndex.textContent = `PLATE ${dino.id} OF ${DINOSAURS.length}`;
+    modalStatusTag.textContent = dino.diet;
+    modalTitle.textContent = dino.name;
+    modalGroup.textContent = dino.group;
+    modalEra.textContent = dino.era;
+    modalRegion.textContent = dino.region;
+    modalFormation.textContent = dino.formation;
+    modalDiet.textContent = dino.diet;
+    modalLength.textContent = dino.length;
+    modalWeight.textContent = dino.weight;
+    modalNamed.textContent = dino.named;
+    modalFossils.textContent = dino.fossils;
+    modalStory.textContent = dino.story;
+    modalHabitat.textContent = dino.habitat;
+
+    plateModal.classList.remove("hidden");
+    document.body.style.overflow = "hidden";
+  }
+
+  function closeModal() {
+    plateModal.classList.add("hidden");
+    document.body.style.overflow = "";
+  }
+
+  modalBackdrop.addEventListener("click", closeModal);
+  modalCloseBtn.addEventListener("click", closeModal);
+  modalPrevBtn.addEventListener("click", () => openModal(activeModalIndex - 1));
+  modalNextBtn.addEventListener("click", () => openModal(activeModalIndex + 1));
+
+  document.addEventListener("keydown", (event) => {
+    if (plateModal.classList.contains("hidden")) return;
+    if (event.key === "Escape") closeModal();
+    if (event.key === "ArrowLeft") openModal(activeModalIndex - 1);
+    if (event.key === "ArrowRight") openModal(activeModalIndex + 1);
+  });
+
+  // Hero Mouse Trail (slightly more lively: 8 max cards, 118px spacing, crisp 980ms fade)
+  const SPAWN_DISTANCE_PX = 118;
+  const MIN_SPAWN_INTERVAL_MS = 85;
+  const MAX_ACTIVE_CARDS = 8;
+  const CARD_DURATION_MS = 980;
+
+  let trailEnabled = true;
+  let dinoCursorIndex = 0;
+  let zStackCounter = 1;
+  let lastX = null;
+  let lastY = null;
+  let lastSpawnTime = 0;
+  let hasMovedOnce = false;
+  const activeQueue = [];
+
+  function clearTrail() {
+    activeQueue.length = 0;
+    trailPool.forEach((slot) => {
+      if (slot.anim) {
+        slot.anim.cancel();
+        slot.anim = null;
+      }
+      slot.active = false;
+      slot.card.style.visibility = "hidden";
+      slot.card.style.opacity = "0";
+    });
+  }
+
+  toggleTrailBtn.addEventListener("click", () => {
+    trailEnabled = !trailEnabled;
+    toggleTrailBtn.setAttribute("aria-pressed", String(trailEnabled));
+    toggleTrailBtn.textContent = trailEnabled ? "Trail: On" : "Trail: Off";
+    if (!trailEnabled) {
+      clearTrail();
+    }
+  });
+
+  function spawnTrailCard(localX, localY, dx, dy) {
+    if (!trailEnabled || !plateModal.classList.contains("hidden")) return;
+
+    if (activeQueue.length >= MAX_ACTIVE_CARDS) {
+      const oldest = activeQueue.shift();
+      if (oldest && oldest.anim) {
+        oldest.anim.cancel();
+        oldest.anim = null;
+      }
+      if (oldest) {
+        oldest.active = false;
+        oldest.card.style.visibility = "hidden";
+        oldest.card.style.opacity = "0";
+      }
+    }
+
+    const slot = trailPool[dinoCursorIndex];
+    dinoCursorIndex = (dinoCursorIndex + 1) % trailPool.length;
+
+    if (slot.anim) {
+      slot.anim.cancel();
+      slot.anim = null;
+    }
+
+    const cardWidth = window.innerWidth <= 720 ? 132 : 164;
+    const cardHeight = cardWidth * 0.88;
+    const startX = localX - cardWidth / 2;
+    const startY = localY - cardHeight / 2;
+    const tilt = (Math.random() - 0.5) * 12;
+    const driftX = Math.max(-22, Math.min(22, dx * 0.14));
+    const driftY = Math.max(-18, Math.min(18, dy * 0.14)) + 10;
+
+    slot.card.style.zIndex = String(++zStackCounter);
+    slot.card.style.visibility = "visible";
+    slot.active = true;
+    activeQueue.push(slot);
+
+    const anim = slot.card.animate(
+      [
+        {
+          opacity: 0,
+          transform: `translate3d(${startX}px, ${startY}px, 0) scale(0.82) rotate(${tilt * 0.5}deg)`,
+        },
+        {
+          opacity: 1,
+          offset: 0.18,
+          transform: `translate3d(${startX + driftX * 0.35}px, ${startY + driftY * 0.25}px, 0) scale(1) rotate(${tilt}deg)`,
+        },
+        {
+          opacity: 0.92,
+          offset: 0.55,
+          transform: `translate3d(${startX + driftX * 0.7}px, ${startY + driftY * 0.65}px, 0) scale(0.98) rotate(${tilt * 1.05}deg)`,
+        },
+        {
+          opacity: 0,
+          transform: `translate3d(${startX + driftX}px, ${startY + driftY + 12}px, 0) scale(0.9) rotate(${tilt * 1.12}deg)`,
+        },
+      ],
+      {
+        duration: CARD_DURATION_MS,
+        easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+        fill: "none",
+      }
+    );
+
+    slot.anim = anim;
+    anim.onfinish = () => {
+      slot.active = false;
+      slot.anim = null;
+      slot.card.style.visibility = "hidden";
+      slot.card.style.opacity = "0";
+      const idx = activeQueue.indexOf(slot);
+      if (idx !== -1) activeQueue.splice(idx, 1);
+    };
+  }
+
+  function handleHeroPointerMove(clientX, clientY, target) {
+    if (!trailEnabled) return;
+    if (!plateModal.classList.contains("hidden")) return;
+    if (target && target.closest("a, button")) return;
+
+    const rect = heroZone.getBoundingClientRect();
+    const localX = clientX - rect.left;
+    const localY = clientY - rect.top;
+
+    if (!hasMovedOnce && cursorHint) {
+      hasMovedOnce = true;
+      cursorHint.style.opacity = "0.55";
+    }
+
+    const now = performance.now();
+    if (lastX === null || lastY === null) {
+      lastX = localX;
+      lastY = localY;
+      lastSpawnTime = now;
+      spawnTrailCard(localX, localY, 0, 0);
+      return;
+    }
+
+    const dx = localX - lastX;
+    const dy = localY - lastY;
+    const dist = Math.hypot(dx, dy);
+
+    if (dist >= SPAWN_DISTANCE_PX && now - lastSpawnTime >= MIN_SPAWN_INTERVAL_MS) {
+      lastX = localX;
+      lastY = localY;
+      lastSpawnTime = now;
+      spawnTrailCard(localX, localY, dx, dy);
+    }
+  }
+
+  heroZone.addEventListener(
+    "pointermove",
+    (event) => {
+      if (event.pointerType === "touch") return;
+      handleHeroPointerMove(event.clientX, event.clientY, event.target);
+    },
+    { passive: true }
+  );
+
+  heroZone.addEventListener("pointerleave", () => {
+    lastX = null;
+    lastY = null;
+  });
+
+  heroZone.addEventListener(
+    "touchmove",
+    (event) => {
+      const touch = event.touches?.[0];
+      if (!touch) return;
+      handleHeroPointerMove(touch.clientX, touch.clientY, event.target);
+    },
+    { passive: true }
+  );
+
+  renderMapPins();
+  selectSpotlight(0);
+  renderGrid();
+})();

@@ -57,6 +57,12 @@ for (const vp of VIEWPORTS) {
       await page.goto("/?era=cretaceous");
       await expect(page.locator("#plateGrid .plate-card")).toHaveCount(19);
 
+      // Press "/" shortcut from heading and verify "/" does not leak into search input
+      await page.locator("h1").click();
+      await page.keyboard.press("/");
+      await expect(page.locator("#archiveSearchInput")).toBeFocused();
+      await expect(page.locator("#archiveSearchInput")).toHaveValue("");
+
       // Search for Rajasaurus
       await page.fill("#archiveSearchInput", "rajasaurus");
       await expect(page.locator("#plateGrid .plate-card")).toHaveCount(1);

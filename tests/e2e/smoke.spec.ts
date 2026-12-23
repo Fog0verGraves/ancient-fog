@@ -27,6 +27,8 @@ for (const vp of VIEWPORTS) {
       await expect(page.locator("#sitesGrid .site-card")).toHaveCount(11);
       await expect(page.locator(".map-site-pin.is-active")).toHaveCount(5);
       await expect(page.locator(".map-site-pin.is-historic")).toHaveCount(6);
+      await expect(page.locator("#heroVisitorBadge")).toBeVisible();
+      await expect(page.locator("#footerVisitorBadge")).toContainText("Explorers Visited:");
 
       // Verify toggling "Show All 30 Pins" shows all 30 individual numbered points
       await page.click("#toggleClustersMapBtn");

@@ -1,3 +1,7 @@
+/**
+ * Ancient Fog — Image Optimization Pipeline
+ * Project by Md Arman Alam (@Fog0verGraves) — Copyright (c) 2026 All Rights Reserved
+ */
 import fs from "node:fs";
 import path from "node:path";
 import sharp from "sharp";

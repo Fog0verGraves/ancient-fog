@@ -1,3 +1,7 @@
+/**
+ * Ancient Fog — Interactive Map, Pickaxes & Spotlight
+ * Project by Md Arman Alam (@Fog0verGraves) — Copyright (c) 2026 All Rights Reserved
+ */
 import type { Dinosaur, EraFilter, PaleontologySite } from "../types.js";
 import { filterAndSortDinosaurs, type StateStore } from "./state.js";
 

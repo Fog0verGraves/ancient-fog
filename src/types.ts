@@ -1,3 +1,7 @@
+/**
+ * Ancient Fog — Type Definitions
+ * Project by Md Arman Alam (@Fog0verGraves) — Copyright (c) 2026 All Rights Reserved
+ */
 export type EraKey = "triassic" | "jurassic" | "cretaceous";
 export type EraFilter = "all" | EraKey;
 export type DietKey = "carnivore" | "herbivore" | "omnivore" | "debated";

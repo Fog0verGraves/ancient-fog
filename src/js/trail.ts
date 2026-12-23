@@ -1,3 +1,7 @@
+/**
+ * Ancient Fog — Hero Watercolor Trail
+ * Project by Md Arman Alam (@Fog0verGraves) — Copyright (c) 2026 All Rights Reserved
+ */
 import type { Dinosaur } from "../types.js";
 import type { StateStore } from "./state.js";
 

@@ -1,3 +1,7 @@
+/**
+ * Ancient Fog — State & Filter Store
+ * Project by Md Arman Alam (@Fog0verGraves) — Copyright (c) 2026 All Rights Reserved
+ */
 import type {
   AppState,
   DietFilter,

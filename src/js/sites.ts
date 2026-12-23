@@ -1,3 +1,7 @@
+/**
+ * Ancient Fog — Paleontology Sites Explorer
+ * Project by Md Arman Alam (@Fog0verGraves) — Copyright (c) 2026 All Rights Reserved
+ */
 import type { PaleontologySite, SiteFilter } from "../types.js";
 import type { StateStore } from "./state.js";
 

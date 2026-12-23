@@ -1,3 +1,7 @@
+/**
+ * Ancient Fog — Procedural Web Audio Wind Soundscape
+ * Project by Md Arman Alam (@Fog0verGraves) — Copyright (c) 2026 All Rights Reserved
+ */
 import type { StateStore } from "./state.js";
 
 export function initAmbientAudio(store: StateStore): void {

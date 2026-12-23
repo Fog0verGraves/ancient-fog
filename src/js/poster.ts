@@ -1,3 +1,7 @@
+/**
+ * Ancient Fog — Offscreen Canvas Card & Passport Generator
+ * Project by Md Arman Alam (@Fog0verGraves) — Copyright (c) 2026 All Rights Reserved
+ */
 import type { Dinosaur, PosterLayout } from "../types.js";
 
 function loadImageAsync(src: string): Promise<HTMLImageElement> {

@@ -20,7 +20,9 @@
 
 ## Key Features
 
-- **Interactive Watercolor Map of India:** Color-coded pins across 7 Indian regions with pixel-proximity **pin clustering & expandable basin popovers**, **edge-aware tooltips**, fossil basin quick-jump chips, and a **Geological Drift Timeline Scrubber (`230 Ma → 66 Ma`)**.
+- **Interactive Watercolor Map of India:** Color-coded pins across 7 Indian regions with pixel-proximity **pin clustering (`2×`–`6×`), `Show All 30 Pins` toggle, expandable basin popovers**, **animated active vs. static historic dig pickaxes**, **edge-aware tooltips**, fossil basin quick-jump chips, and a **Geological Drift Timeline Scrubber (`230 Ma → 66 Ma`)**.
+- **Paleontology Sites of India (`Active (5)` & `Historic (6)`):** Multi-row grid and bidirectional **Dig-Site Spotlight** swap featuring real Wikimedia Commons open-license site photos and curated Indian geological outcrops with clickable recovered-species links.
+- **Global Explorer Visitor Counter:** Lightweight session-deduplicated counter displaying live site visits in both the hero and footer.
 - **Hero Watercolor Mouse Trail:** Smooth cursor/touch image trail across the hero mist with a `Trail: On/Off` toggle and automatic respect for `prefers-reduced-motion` and `Save-Data`.
 - **Unified Search, Filters & URL Deep Linking:** Live debounced (`150ms`) search (`/` shortcut), era/diet/taxonomic-group/basin filters, 6 sort modes, and full `URLSearchParams` + `popstate` synchronization (e.g., `?era=cretaceous&q=narmada&plate=01-rajasaurus-narmadensis`).
 - **Two-Page Field Journal Modal:** Accessible dialog with `Tab` / `Shift+Tab` focus trapping, focus restoration, mobile touch-swipe navigation, keyboard arrows, bookmarking, and `"Copy Plate Link"`.
@@ -56,22 +58,26 @@ ancient-fog/
 │   └── optimize-images.mjs     # Sharp WebP converter (560px thumbs + 1200px full plates)
 ├── public/
 │   ├── favicon.svg             # Custom parchment/sage dino silhouette icon
-│   ├── data/dinosaurs.json     # 30 species records + normalized numeric metadata
-│   └── assets/                 # WebP India map, portrait, OG preview & 60 dino WebPs
+│   ├── data/
+│   │   ├── dinosaurs.json    # 30 species records + normalized numeric metadata
+│   │   └── expeditions.json    # 11 active & historic Indian paleontology sites
+│   └── assets/                 # WebP India map, portrait, site photos & 60 dino WebPs
 ├── src/
 │   ├── main.ts                 # App bootstrap, skeleton/error states, popstate sync
-│   ├── types.ts                # Dinosaur, EraKey, AppState interfaces
+│   ├── types.ts                # Dinosaur, PaleontologySite, AppState interfaces
 │   ├── style.css               # Parchment theme, responsive grid & mobile menu
 │   └── js/
 │       ├── state.ts            # Central store, filter/sort engine, URL & localStorage sync
-│       ├── map.ts              # Clustering, spiderfy popover, edge tooltips & timeline
+│       ├── map.ts              # Clustering, pickaxe overlays, spotlight swap & timeline
+│       ├── sites.ts            # Paleontology sites grid, active/historic filters & chips
 │       ├── archive.ts          # Search, multi-filters, sorting & card rendering
 │       ├── modal.ts            # Focus-trapped 2-page journal & touch swipe nav
 │       ├── poster.ts           # Offscreen <canvas> field card, wallpaper & passport PNGs
 │       ├── trail.ts            # Pooled hero cursor trail & idle lazy decoding
 │       ├── compare.ts          # Scale comparison tray & proportional bar drawer
 │       ├── quiz.ts             # Dynamic 5-question quiz & passport minting
-│       └── ambient.ts          # Opt-in procedural Web Audio wind soundscape
+│       ├── ambient.ts          # Opt-in procedural Web Audio wind soundscape
+│       └── visitor.ts          # Global explorer visitor counter (Abacus API + fallback)
 └── tests/
     ├── unit/                   # Dataset integrity & pure logic Vitest suites
     └── e2e/                    # Playwright desktop (1440×900) & mobile (375×812) tests
@@ -100,10 +106,19 @@ npm run test:e2e
 
 ---
 
-## Creator
+## Creator & Authorship
 
-Curated and built by **Md Arman Alam** (B.Tech CSE, Shri Phanishwar Nath Renu Engineering College · Bihar Engineering University).
+Original concept, curation, design direction, and project ownership by **Md Arman Alam (@Fog0verGraves)** (B.Tech CSE, Shri Phanishwar Nath Renu Engineering College · Bihar Engineering University).
 
+- **Live Atlas:** [https://fog0vergraves.github.io/ancient-fog/](https://fog0vergraves.github.io/ancient-fog/)
 - **GitHub:** [@Fog0verGraves](https://github.com/Fog0verGraves)
 - **YouTube:** [@theFogOverGraves](https://www.youtube.com/@theFogOverGraves)
 - **Email:** `mdarmanalam0302@gmail.com`
+
+---
+
+## Copyright & Notice
+
+Copyright &copy; 2026 **Md Arman Alam (@Fog0verGraves)**. All Rights Reserved.
+
+This project, its original concept, dataset curation, watercolor atlas layout, and generated field-card formats were created specifically for **Ancient Fog** by **Md Arman Alam**. Please do not republish, mirror, or redistribute the site or its codebase as your own work without explicit written permission and clear attribution linking back to [github.com/Fog0verGraves/ancient-fog](https://github.com/Fog0verGraves/ancient-fog).

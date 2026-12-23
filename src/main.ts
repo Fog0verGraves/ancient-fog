@@ -1,3 +1,9 @@
+/*!
+ * Ancient Fog — Main Entry Point
+ * Original concept, design & curation by Md Arman Alam (@Fog0verGraves)
+ * https://github.com/Fog0verGraves/ancient-fog
+ * Copyright (c) 2026 Md Arman Alam. All Rights Reserved.
+ */
 import "./style.css";
 import type { Dinosaur, PaleontologySite } from "./types.js";
 import { StateStore } from "./js/state.js";
@@ -14,6 +20,7 @@ import {
 import { initCompare } from "./js/compare.js";
 import { initQuiz } from "./js/quiz.js";
 import { initAmbientAudio } from "./js/ambient.js";
+import { initVisitorCounter } from "./js/visitor.js";
 
 async function loadDinosaurs(): Promise<Dinosaur[]> {
   const response = await fetch("data/dinosaurs.json", { cache: "no-cache" });
@@ -91,6 +98,7 @@ async function bootstrap(): Promise<void> {
       initQuiz(store, {
         onDownloadPassport: (stats, btn) => downloadPassportCertificate(stats, btn),
       });
+      void initVisitorCounter();
 
       window.addEventListener("popstate", () => {
         store.hydrateFromPopstate();

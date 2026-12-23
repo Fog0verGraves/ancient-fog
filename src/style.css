@@ -411,6 +411,27 @@ main.is-loading {
   opacity: 0.85;
 }
 
+.hero-visitor-pill {
+  margin-top: 2px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 13px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: rgba(252, 249, 242, 0.85);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink-soft);
+}
+
+.visitor-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--sage);
+}
+
 /* Shared Section Layout */
 .map-section,
 .archive-section,

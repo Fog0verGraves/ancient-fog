@@ -1,15 +1,23 @@
 /**
- * Ancient Fog — Global Explorer Visitor Counter
+ * Ancient Fog — Global Unique-Explorer Visitor Counter
  * Project by Md Arman Alam (@Fog0verGraves) — Copyright (c) 2026 All Rights Reserved
  */
 
 const COUNTER_NS = "fog0vergraves.github.io";
 const COUNTER_KEY = "ancient-fog-visits";
-const SESSION_KEY = "ancient_fog_visit_counted_v1";
+const DEVICE_COUNTED_KEY = "ancient_fog_device_counted_v1";
+const CREATOR_IGNORE_KEY = "ancient_fog_ignore_visits_v1";
 const CACHE_KEY = "ancient_fog_cached_visits_v1";
 
 function formatVisits(count: number): string {
   return new Intl.NumberFormat("en-US").format(count);
+}
+
+export function resolveCounterAction(
+  alreadyCounted: boolean,
+  creatorIgnored: boolean
+): "get" | "hit" {
+  return alreadyCounted || creatorIgnored ? "get" : "hit";
 }
 
 function renderVisitorText(count: number | null, isLocalPreview: boolean): void {
@@ -19,7 +27,9 @@ function renderVisitorText(count: number | null, isLocalPreview: boolean): void 
   if (count !== null && Number.isFinite(count) && count > 0) {
     const formatted = formatVisits(count);
     const label =
-      count === 1 ? "1 explorer visited so far" : `${formatted} explorers visited so far`;
+      count === 1
+        ? "1 unique explorer visited so far"
+        : `${formatted} unique explorers visited so far`;
     if (heroEl) heroEl.textContent = label;
     if (footerEl) footerEl.textContent = `Explorers Visited: ${formatted}`;
     return;
@@ -36,21 +46,54 @@ function renderVisitorText(count: number | null, isLocalPreview: boolean): void 
   if (footerEl) footerEl.textContent = "Prehistoric India Archive";
 }
 
+function syncCreatorIgnoreFlag(): boolean {
+  const params = new URLSearchParams(window.location.search);
+  const nocountParam = params.get("nocount");
+
+  try {
+    if (nocountParam === "1" || nocountParam === "true") {
+      localStorage.setItem(CREATOR_IGNORE_KEY, "1");
+    } else if (nocountParam === "0" || nocountParam === "false") {
+      localStorage.removeItem(CREATOR_IGNORE_KEY);
+    }
+  } catch {
+    // Ignore storage errors
+  }
+
+  if (nocountParam !== null) {
+    params.delete("nocount");
+    const qs = params.toString();
+    const cleanUrl = `${window.location.pathname}${qs ? `?${qs}` : ""}${window.location.hash}`;
+    history.replaceState(null, "", cleanUrl);
+  }
+
+  try {
+    return localStorage.getItem(CREATOR_IGNORE_KEY) === "1" || nocountParam === "1";
+  } catch {
+    return nocountParam === "1";
+  }
+}
+
 export async function initVisitorCounter(): Promise<void> {
   const heroBadge = document.getElementById("heroVisitorBadge");
   const footerBadge = document.getElementById("footerVisitorBadge");
   if (!heroBadge && !footerBadge) return;
 
+  const creatorIgnored = syncCreatorIgnoreFlag();
   const host = window.location.hostname;
   const isLocal = host === "localhost" || host === "127.0.0.1" || host === "";
 
   let cachedCount: number | null = null;
+  let alreadyCounted = false;
   try {
     const raw = localStorage.getItem(CACHE_KEY);
     if (raw) {
       const parsed = Number(raw);
       if (Number.isFinite(parsed) && parsed > 0) cachedCount = parsed;
     }
+    alreadyCounted =
+      localStorage.getItem(DEVICE_COUNTED_KEY) === "1" ||
+      sessionStorage.getItem(DEVICE_COUNTED_KEY) === "1";
   } catch {
     // Ignore private browsing storage restrictions
   }
@@ -60,14 +103,7 @@ export async function initVisitorCounter(): Promise<void> {
     return;
   }
 
-  let alreadyCounted = false;
-  try {
-    alreadyCounted = sessionStorage.getItem(SESSION_KEY) === "1";
-  } catch {
-    alreadyCounted = false;
-  }
-
-  const action = alreadyCounted ? "get" : "hit";
+  const action = resolveCounterAction(alreadyCounted, creatorIgnored);
   const endpoint = `https://abacus.jasoncameron.dev/${action}/${COUNTER_NS}/${COUNTER_KEY}`;
 
   try {
@@ -82,7 +118,10 @@ export async function initVisitorCounter(): Promise<void> {
       const normalized = Math.max(1, Math.round(value));
       renderVisitorText(normalized, false);
       try {
-        sessionStorage.setItem(SESSION_KEY, "1");
+        if (action === "hit") {
+          localStorage.setItem(DEVICE_COUNTED_KEY, "1");
+          sessionStorage.setItem(DEVICE_COUNTED_KEY, "1");
+        }
         localStorage.setItem(CACHE_KEY, String(normalized));
       } catch {
         // Ignore storage errors

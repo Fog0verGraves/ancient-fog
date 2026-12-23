@@ -9,6 +9,7 @@ import {
 } from "../../src/js/state.js";
 import { clusterMapMarkers, getTooltipEdgeClass } from "../../src/js/map.js";
 import { filterSites } from "../../src/js/sites.js";
+import { resolveCounterAction } from "../../src/js/visitor.js";
 
 const dinosaurs = JSON.parse(
   fs.readFileSync(path.join(process.cwd(), "public/data/dinosaurs.json"), "utf8")
@@ -125,5 +126,14 @@ describe("paleontology sites filtering & deep linking", () => {
 
     const qs = serializeStateToQuery(hydrated, dinosaurs, sites);
     expect(qs).toContain("site=02-balasinor-raiyoli");
+  });
+});
+
+describe("visitor counter deduplication", () => {
+  it("only increments on first unignored device visit", () => {
+    expect(resolveCounterAction(false, false)).toBe("hit");
+    expect(resolveCounterAction(true, false)).toBe("get");
+    expect(resolveCounterAction(false, true)).toBe("get");
+    expect(resolveCounterAction(true, true)).toBe("get");
   });
 });
